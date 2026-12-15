@@ -1,0 +1,1344 @@
+{
+  "generated_by": "multicloud-catalog/build.py",
+  "columns": [
+    "aws",
+    "gcp",
+    "azure",
+    "oci"
+  ],
+  "count": 148,
+  "capabilities": [
+    {
+      "category": "Compute",
+      "capability": "ARM-based instances",
+      "explanation": "VMs on Arm CPUs — typically cheaper per hour than comparable x86 shapes.",
+      "aws": "Graviton",
+      "gcp": "Tau T2A / Axion",
+      "azure": "Cobalt",
+      "oci": "Ampere A1"
+    },
+    {
+      "category": "Compute",
+      "capability": "Autoscaling groups",
+      "explanation": "Identically configured VM pools that grow and shrink from a policy.",
+      "aws": "EC2 Auto Scaling",
+      "gcp": "Managed Instance Groups",
+      "azure": "VM Scale Sets",
+      "oci": "Instance Pools"
+    },
+    {
+      "category": "Compute",
+      "capability": "Bare metal / dedicated host",
+      "explanation": "Single-tenant physical server — whole host reserved, no hypervisor sharing.",
+      "aws": "EC2 Bare Metal",
+      "gcp": "Bare Metal Solution",
+      "azure": "Dedicated Host",
+      "oci": "Bare Metal"
+    },
+    {
+      "category": "Compute",
+      "capability": "Batch jobs",
+      "explanation": "Queue and run short-lived compute jobs without managing servers.",
+      "aws": "AWS Batch",
+      "gcp": "Batch",
+      "azure": "Azure Batch",
+      "oci": "OCI Batch"
+    },
+    {
+      "category": "Compute",
+      "capability": "Container registry",
+      "explanation": "Private store for OCI/Docker images, with scanning and signing.",
+      "aws": "ECR",
+      "gcp": "Artifact Registry",
+      "azure": "Container Registry",
+      "oci": "OCIR"
+    },
+    {
+      "category": "Compute",
+      "capability": "HPC cluster toolkit",
+      "explanation": "Prebuilt cluster orchestration for tightly-coupled HPC/ML across many nodes.",
+      "aws": "ParallelCluster",
+      "gcp": "Cluster Toolkit",
+      "azure": "CycleCloud",
+      "oci": "OCI HPC"
+    },
+    {
+      "category": "Compute",
+      "capability": "Managed Kubernetes",
+      "explanation": "Control plane managed by the provider; you run the worker nodes.",
+      "aws": "EKS",
+      "gcp": "GKE",
+      "azure": "AKS",
+      "oci": "OKE"
+    },
+    {
+      "category": "Compute",
+      "capability": "PaaS web hosting",
+      "explanation": "Deploy app code and let the platform handle scaling, patching, and routing.",
+      "aws": "Elastic Beanstalk",
+      "gcp": "App Engine",
+      "azure": "App Service",
+      "oci": "APEX / Visual Builder"
+    },
+    {
+      "category": "Compute",
+      "capability": "Serverless containers",
+      "explanation": "Run a container image without a cluster or node management.",
+      "aws": "Fargate",
+      "gcp": "Cloud Run",
+      "azure": "Container Apps",
+      "oci": "Container Instances"
+    },
+    {
+      "category": "Compute",
+      "capability": "Serverless functions",
+      "explanation": "Run short code on events; billed per invocation and duration.",
+      "aws": "Lambda",
+      "gcp": "Cloud Run functions",
+      "azure": "Azure Functions",
+      "oci": "OCI Functions"
+    },
+    {
+      "category": "Compute",
+      "capability": "Spot / interruptible VMs",
+      "explanation": "Discount VMs that the provider can reclaim when capacity is tight.",
+      "aws": "Spot Instances",
+      "gcp": "Spot VMs",
+      "azure": "Spot VMs",
+      "oci": "Preemptible Instances"
+    },
+    {
+      "category": "Compute",
+      "capability": "Virtual machines",
+      "explanation": "On-demand compute instances with your choice of OS, CPU, and memory.",
+      "aws": "EC2",
+      "gcp": "Compute Engine",
+      "azure": "Virtual Machines",
+      "oci": "Compute"
+    },
+    {
+      "category": "Compute",
+      "capability": "VMware as a service",
+      "explanation": "Run existing VMware workloads on hardware operated by the provider.",
+      "aws": "VMware Cloud on AWS",
+      "gcp": "Cloud VMware Engine",
+      "azure": "Azure VMware Solution",
+      "oci": "Oracle Cloud VMware Solution"
+    },
+    {
+      "category": "Storage",
+      "capability": "Archive tier",
+      "explanation": "Cheapest storage class for data read rarely and tolerated in hours to retrieve.",
+      "aws": "S3 Glacier Deep Archive",
+      "gcp": "Archive class",
+      "azure": "Archive tier",
+      "oci": "Archive Storage"
+    },
+    {
+      "category": "Storage",
+      "capability": "Backup",
+      "explanation": "Policy-driven snapshots/copies across services with retention and restore.",
+      "aws": "AWS Backup",
+      "gcp": "Backup and DR",
+      "azure": "Azure Backup",
+      "oci": "Volume/DB Backup"
+    },
+    {
+      "category": "Storage",
+      "capability": "Block storage",
+      "explanation": "Network-attached disks you format and mount to VMs.",
+      "aws": "EBS",
+      "gcp": "Persistent Disk / Hyperdisk",
+      "azure": "Managed Disks",
+      "oci": "Block Volume"
+    },
+    {
+      "category": "Storage",
+      "capability": "HPC filesystem",
+      "explanation": "Parallel POSIX filesystem built for many nodes reading and writing at once.",
+      "aws": "FSx for Lustre",
+      "gcp": "Managed Lustre",
+      "azure": "Managed Lustre",
+      "oci": "File Storage with Lustre"
+    },
+    {
+      "category": "Storage",
+      "capability": "Managed NFS",
+      "explanation": "Shared POSIX file system many VMs mount over the network.",
+      "aws": "EFS",
+      "gcp": "Filestore",
+      "azure": "Azure Files",
+      "oci": "File Storage"
+    },
+    {
+      "category": "Storage",
+      "capability": "Managed SFTP/FTPS",
+      "explanation": "Managed file transfer endpoint that lands uploads in object storage.",
+      "aws": "Transfer Family",
+      "gcp": "— no managed SFTP; run an SFTP container on GCE or GKE",
+      "azure": "SFTP on Blob",
+      "oci": "— no managed SFTP; run an SFTP server on Compute"
+    },
+    {
+      "category": "Storage",
+      "capability": "NetApp ONTAP",
+      "explanation": "Fully managed NetApp ONTAP — snapshots, SnapMirror, NFS/SMB/iSCSI.",
+      "aws": "FSx for NetApp ONTAP",
+      "gcp": "NetApp Volumes",
+      "azure": "Azure NetApp Files",
+      "oci": "— no ONTAP service; File Storage and Block Volume cover NFS/iSCSI"
+    },
+    {
+      "category": "Storage",
+      "capability": "Object storage",
+      "explanation": "Buckets holding any amount of data via HTTP APIs, with lifecycle policies.",
+      "aws": "S3",
+      "gcp": "Cloud Storage",
+      "azure": "Blob Storage",
+      "oci": "Object Storage"
+    },
+    {
+      "category": "Storage",
+      "capability": "On-prem file sync/gateway",
+      "explanation": "Bridge between on-prem SMB/NFS volumes and cloud storage.",
+      "aws": "Storage Gateway",
+      "gcp": "— no first-party gateway; Storage Transfer Service or a partner",
+      "azure": "Azure File Sync",
+      "oci": "Storage Gateway"
+    },
+    {
+      "category": "Storage",
+      "capability": "Online bulk transfer",
+      "explanation": "Managed service to copy large datasets between stores or clouds.",
+      "aws": "DataSync",
+      "gcp": "Storage Transfer Service",
+      "azure": "Storage Mover",
+      "oci": "Data Transfer Service"
+    },
+    {
+      "category": "Storage",
+      "capability": "Physical data transfer",
+      "explanation": "Rugged appliance you ship to ingest terabytes/petabytes off-network.",
+      "aws": "Snowball Edge",
+      "gcp": "Transfer Appliance",
+      "azure": "Data Box",
+      "oci": "Data Transfer Appliance"
+    },
+    {
+      "category": "Storage",
+      "capability": "Storage analytics",
+      "explanation": "Usage, activity, and protection insights across your buckets and volumes.",
+      "aws": "S3 Storage Lens",
+      "gcp": "Cloud Storage Insights",
+      "azure": "Storage Insights",
+      "oci": "— no analytics product; Object Storage metrics in Monitoring"
+    },
+    {
+      "category": "Database",
+      "capability": "CDC replication",
+      "explanation": "Capture commits from a source DB and stream them to another target.",
+      "aws": "DMS",
+      "gcp": "Datastream",
+      "azure": "DMS",
+      "oci": "GoldenGate"
+    },
+    {
+      "category": "Database",
+      "capability": "Data warehouse",
+      "explanation": "Columnar analytics SQL engine on massive datasets.",
+      "aws": "Redshift",
+      "gcp": "BigQuery",
+      "azure": "Fabric / Synapse",
+      "oci": "Autonomous Data Warehouse"
+    },
+    {
+      "category": "Database",
+      "capability": "DB migration",
+      "explanation": "Replicate and convert schemas from one database engine to another.",
+      "aws": "DMS + SCT",
+      "gcp": "Database Migration Service",
+      "azure": "Azure Migrate + DMS",
+      "oci": "ZDM + DMS"
+    },
+    {
+      "category": "Database",
+      "capability": "Document NoSQL",
+      "explanation": "JSON-document store with queries and indexing.",
+      "aws": "DocumentDB",
+      "gcp": "Firestore",
+      "azure": "Cosmos DB (NoSQL API)",
+      "oci": "— no document store; Autonomous JSON Database covers JSON"
+    },
+    {
+      "category": "Database",
+      "capability": "Globally distributed SQL",
+      "explanation": "Relational database with replicas across regions and tunable consistency.",
+      "aws": "Aurora Global Database",
+      "gcp": "Spanner",
+      "azure": "Cosmos DB",
+      "oci": "Globally Distributed DB"
+    },
+    {
+      "category": "Database",
+      "capability": "Graph database",
+      "explanation": "Store and query highly connected data as nodes and edges.",
+      "aws": "Neptune",
+      "gcp": "— no graph engine; BigQuery or Neo4j from Marketplace",
+      "azure": "Cosmos DB (Gremlin)",
+      "oci": "— no graph engine; Oracle Database property graphs cover it"
+    },
+    {
+      "category": "Database",
+      "capability": "High-performance Postgres/MySQL",
+      "explanation": "Managed DB with a faster storage/compute engine than stock MySQL/Postgres.",
+      "aws": "Aurora",
+      "gcp": "AlloyDB",
+      "azure": "SQL Managed Instance",
+      "oci": "MySQL HeatWave"
+    },
+    {
+      "category": "Database",
+      "capability": "In-memory cache",
+      "explanation": "Sub-millisecond key-value store placed in front of slower databases.",
+      "aws": "ElastiCache / MemoryDB",
+      "gcp": "Memorystore",
+      "azure": "Azure Managed Redis",
+      "oci": "— no managed Redis; Redis on Compute or Coherence"
+    },
+    {
+      "category": "Database",
+      "capability": "Key-value NoSQL",
+      "explanation": "Millisecond key-value store with no fixed schema.",
+      "aws": "DynamoDB",
+      "gcp": "Bigtable",
+      "azure": "Cosmos DB (Table API)",
+      "oci": "OCI NoSQL Database"
+    },
+    {
+      "category": "Database",
+      "capability": "Ledger DB",
+      "explanation": "Append-only, cryptographically verifiable journal of changes.",
+      "aws": "QLDB (retired)",
+      "gcp": "— no ledger service; append-only BigQuery tables plus audit logs",
+      "azure": "SQL ledger tables",
+      "oci": "Blockchain Platform"
+    },
+    {
+      "category": "Database",
+      "capability": "Managed relational DB",
+      "explanation": "Provider-run MySQL/PostgreSQL/SQL Server/Oracle with backups and failover.",
+      "aws": "RDS",
+      "gcp": "Cloud SQL",
+      "azure": "Azure SQL Database",
+      "oci": "Base Database Service"
+    },
+    {
+      "category": "Database",
+      "capability": "Managed search",
+      "explanation": "Search engine with full-text, faceting, and vector relevance.",
+      "aws": "OpenSearch Service",
+      "gcp": "Vertex AI Search",
+      "azure": "Azure AI Search",
+      "oci": "OCI Search"
+    },
+    {
+      "category": "Database",
+      "capability": "Time-series DB",
+      "explanation": "Optimized storage and queries for timestamped metrics and events.",
+      "aws": "Timestream",
+      "gcp": "Bigtable pattern",
+      "azure": "Data Explorer",
+      "oci": "— no dedicated TSDB; Oracle Database or MySQL HeatWave"
+    },
+    {
+      "category": "Database",
+      "capability": "Wide-column / Cassandra",
+      "explanation": "Distributed wide-column store for huge write-heavy tables.",
+      "aws": "Keyspaces",
+      "gcp": "Bigtable",
+      "azure": "Managed Cassandra",
+      "oci": "— no Cassandra service; run it yourself on Compute or OKE"
+    },
+    {
+      "category": "Networking",
+      "capability": "CDN",
+      "explanation": "Cache content at edge points of presence close to users.",
+      "aws": "CloudFront",
+      "gcp": "Cloud CDN / Media CDN",
+      "azure": "Front Door CDN",
+      "oci": "Web App Acceleration"
+    },
+    {
+      "category": "Networking",
+      "capability": "Client/remote VPN",
+      "explanation": "VPN endpoint that puts individual laptops/devices inside the VPC/VNet.",
+      "aws": "Client VPN",
+      "gcp": "— no managed client VPN; IAP TCP forwarding replaces it",
+      "azure": "VPN Gateway (P2S)",
+      "oci": "Client VPN"
+    },
+    {
+      "category": "Networking",
+      "capability": "DDoS protection",
+      "explanation": "Always-on traffic scrubbing to absorb volumetric attacks.",
+      "aws": "Shield",
+      "gcp": "Cloud Armor",
+      "azure": "DDoS Protection",
+      "oci": "DDoS Protection"
+    },
+    {
+      "category": "Networking",
+      "capability": "Dedicated private link",
+      "explanation": "Private fiber or circuit from your data center to the cloud — no public internet.",
+      "aws": "Direct Connect",
+      "gcp": "Cloud Interconnect",
+      "azure": "ExpressRoute",
+      "oci": "FastConnect"
+    },
+    {
+      "category": "Networking",
+      "capability": "DNS",
+      "explanation": "Managed authoritative DNS zones, records, and health checks.",
+      "aws": "Route 53",
+      "gcp": "Cloud DNS",
+      "azure": "Azure DNS",
+      "oci": "OCI DNS"
+    },
+    {
+      "category": "Networking",
+      "capability": "DNS traffic steering",
+      "explanation": "Route DNS answers by latency, geography, weights, or health.",
+      "aws": "Route 53 policies",
+      "gcp": "Traffic Director",
+      "azure": "Traffic Manager",
+      "oci": "Traffic Management"
+    },
+    {
+      "category": "Networking",
+      "capability": "Global anycast entry",
+      "explanation": "Single global IP that steers users to the nearest healthy region.",
+      "aws": "Global Accelerator",
+      "gcp": "Global LB",
+      "azure": "Azure Front Door",
+      "oci": "Traffic Management"
+    },
+    {
+      "category": "Networking",
+      "capability": "L4 load balancer",
+      "explanation": "Routes TCP/UDP connections to backends by IP and port.",
+      "aws": "Network Load Balancer",
+      "gcp": "Cloud Load Balancing",
+      "azure": "Load Balancer",
+      "oci": "Network Load Balancer"
+    },
+    {
+      "category": "Networking",
+      "capability": "L7 load balancer",
+      "explanation": "Routes HTTP(S) by path, host, or header and terminates TLS.",
+      "aws": "Application Load Balancer",
+      "gcp": "Cloud Load Balancing",
+      "azure": "Application Gateway",
+      "oci": "Load Balancer"
+    },
+    {
+      "category": "Networking",
+      "capability": "Managed bastion",
+      "explanation": "Jump host for SSH/RDP without exposing instances publicly.",
+      "aws": "SSM Session Manager",
+      "gcp": "IAP TCP forwarding",
+      "azure": "Azure Bastion",
+      "oci": "OCI Bastion"
+    },
+    {
+      "category": "Networking",
+      "capability": "NAT gateway",
+      "explanation": "Outbound-internet egress for private subnets; blocks unsolicited inbound.",
+      "aws": "NAT Gateway",
+      "gcp": "Cloud NAT",
+      "azure": "NAT Gateway",
+      "oci": "NAT Gateway"
+    },
+    {
+      "category": "Networking",
+      "capability": "Network firewall",
+      "explanation": "Stateful L3–L7 firewall enforcing rules on VPC traffic.",
+      "aws": "Network Firewall",
+      "gcp": "Cloud NGFW",
+      "azure": "Azure Firewall",
+      "oci": "Network Firewall"
+    },
+    {
+      "category": "Networking",
+      "capability": "Private service endpoint",
+      "explanation": "Reach a provider service over the private network instead of the internet.",
+      "aws": "PrivateLink",
+      "gcp": "Private Service Connect",
+      "azure": "Private Link",
+      "oci": "Service Gateway"
+    },
+    {
+      "category": "Networking",
+      "capability": "Service mesh",
+      "explanation": "Sidecar/L7 control for service-to-service traffic, mTLS, and retries.",
+      "aws": "VPC Lattice",
+      "gcp": "Traffic Director",
+      "azure": "Istio add-on",
+      "oci": "— no first-party mesh; run Istio on OKE"
+    },
+    {
+      "category": "Networking",
+      "capability": "Site-to-site VPN",
+      "explanation": "IPsec tunnel linking your network to the VPC/VNet.",
+      "aws": "Site-to-Site VPN",
+      "gcp": "HA VPN",
+      "azure": "VPN Gateway",
+      "oci": "Site-to-Site VPN"
+    },
+    {
+      "category": "Networking",
+      "capability": "Transit / network hub",
+      "explanation": "Central router connecting many VPCs, VPNs, and on-prem links.",
+      "aws": "Transit Gateway",
+      "gcp": "Network Connectivity Center",
+      "azure": "Virtual WAN",
+      "oci": "DRG"
+    },
+    {
+      "category": "Networking",
+      "capability": "Virtual network",
+      "explanation": "Isolated private network with subnets, route tables, and ACLs.",
+      "aws": "VPC",
+      "gcp": "VPC",
+      "azure": "Virtual Network",
+      "oci": "VCN"
+    },
+    {
+      "category": "Networking",
+      "capability": "WAF",
+      "explanation": "Inspects HTTP(S) traffic and blocks common attacks and bots.",
+      "aws": "AWS WAF",
+      "gcp": "Cloud Armor",
+      "azure": "App Gateway / Front Door WAF",
+      "oci": "OCI WAF"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "Audit logging",
+      "explanation": "Record who called which API, when, and from where.",
+      "aws": "CloudTrail",
+      "gcp": "Cloud Audit Logs",
+      "azure": "Activity Log",
+      "oci": "OCI Audit"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "Bot defense",
+      "explanation": "Challenge or block automated traffic on web forms and login pages.",
+      "aws": "WAF Bot Control",
+      "gcp": "reCAPTCHA Enterprise",
+      "azure": "Front Door",
+      "oci": "OCI WAF"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "Certificate management",
+      "explanation": "Issue, renew, and deploy TLS certificates (public or private CA).",
+      "aws": "ACM / Private CA",
+      "gcp": "CA Service",
+      "azure": "Key Vault",
+      "oci": "Certificates"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "Cross-account resource sharing",
+      "explanation": "Shares a resource with another account without copying it.",
+      "aws": "Resource Access Manager",
+      "gcp": "— no single sharing service; shared VPC plus IAM",
+      "azure": "Azure Lighthouse",
+      "oci": "Cross-tenancy policies"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "CSPM / posture",
+      "explanation": "Continuously check cloud config against benchmarks and surface risk.",
+      "aws": "Security Hub",
+      "gcp": "Security Command Center",
+      "azure": "Defender for Cloud",
+      "oci": "Cloud Guard"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "Hardware HSM",
+      "explanation": "Single-tenant hardware module for key generation and signing.",
+      "aws": "CloudHSM",
+      "gcp": "Cloud HSM",
+      "azure": "Managed HSM",
+      "oci": "Cloud HSM"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "IAM",
+      "explanation": "Identities, roles, and policies defining who can do what.",
+      "aws": "IAM",
+      "gcp": "Cloud IAM",
+      "azure": "Microsoft Entra ID",
+      "oci": "OCI IAM"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "Identity store (users and groups)",
+      "explanation": "Where human identities live, with groups and directory attributes.",
+      "aws": "IAM + Identity Center",
+      "gcp": "Cloud Identity",
+      "azure": "Microsoft Entra ID",
+      "oci": "IAM Identity Domains"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "Just-in-time privileged access",
+      "explanation": "Elevates a role only for a window, usually behind an approval.",
+      "aws": "— no first-party JIT; Identity Center plus approvals",
+      "gcp": "Privileged Access Manager",
+      "azure": "Entra PIM",
+      "oci": "Access Governance"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "Key management",
+      "explanation": "Managed encryption keys with rotation, audit, and envelope encryption.",
+      "aws": "KMS",
+      "gcp": "Cloud KMS",
+      "azure": "Key Vault",
+      "oci": "OCI Vault"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "Least-privilege analysis",
+      "explanation": "Finds unused or overly broad permissions and suggests tighter ones.",
+      "aws": "IAM Access Analyzer",
+      "gcp": "Policy Intelligence",
+      "azure": "Entra Permissions Management",
+      "oci": "Cloud Guard IAM findings"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "Multi-factor authentication",
+      "explanation": "Requires a second factor, optionally conditional on risk or location.",
+      "aws": "IAM MFA",
+      "gcp": "Cloud Identity 2SV",
+      "azure": "Entra Conditional Access",
+      "oci": "MFA in Identity Domains"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "Org / account hierarchy",
+      "explanation": "Group accounts/projects into folders/org units with inherited controls.",
+      "aws": "Organizations",
+      "gcp": "Resource Manager",
+      "azure": "Management Groups",
+      "oci": "Tenancy + Compartments"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "Permission policy model",
+      "explanation": "How access grants are written and evaluated on a resource.",
+      "aws": "IAM policies (JSON)",
+      "gcp": "IAM allow/deny policies",
+      "azure": "Azure RBAC",
+      "oci": "Compartment policies"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "Policy guardrails",
+      "explanation": "Declarative rules that prevent or flag non-compliant resources.",
+      "aws": "Config / SCPs",
+      "gcp": "Org Policy Service",
+      "azure": "Azure Policy",
+      "oci": "Security Zones"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "Secrets",
+      "explanation": "Store API keys and passwords and rotate them without hardcoding.",
+      "aws": "Secrets Manager",
+      "gcp": "Secret Manager",
+      "azure": "Key Vault",
+      "oci": "OCI Vault"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "Sensitive data / DLP",
+      "explanation": "Discover, classify, and mask sensitive data at rest or in motion.",
+      "aws": "Macie",
+      "gcp": "Sensitive Data Protection",
+      "azure": "Microsoft Purview",
+      "oci": "Data Safe"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "SIEM / SOAR",
+      "explanation": "Aggregate security logs, correlate alerts, and automate response.",
+      "aws": "Security Hub + partners",
+      "gcp": "Chronicle",
+      "azure": "Microsoft Sentinel",
+      "oci": "Logging Analytics"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "SSO / federation",
+      "explanation": "One login to many accounts/projects via your identity provider.",
+      "aws": "IAM Identity Center",
+      "gcp": "Cloud Identity",
+      "azure": "Entra ID",
+      "oci": "IAM Identity Domains"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "Threat detection",
+      "explanation": "Find anomalous API calls, crypto-mining, and compromised credentials.",
+      "aws": "GuardDuty",
+      "gcp": "SCC Threat Detection",
+      "azure": "Defender for Cloud",
+      "oci": "Cloud Guard"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "Vulnerability scanning",
+      "explanation": "Scan hosts, containers, and images for known CVEs.",
+      "aws": "Inspector",
+      "gcp": "Artifact Analysis",
+      "azure": "Defender for Cloud",
+      "oci": "Vulnerability Scanning"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "Workload identity without keys",
+      "explanation": "Gives VMs, containers, and pipelines credentials with no stored secret.",
+      "aws": "IAM Roles + STS",
+      "gcp": "Workload Identity Federation",
+      "azure": "Managed Identities + Workload ID",
+      "oci": "Instance / Resource Principals"
+    },
+    {
+      "category": "Security & Identity",
+      "capability": "Zero-trust app access",
+      "explanation": "Authenticate/authorize users before they reach private apps — no VPN.",
+      "aws": "Verified Access",
+      "gcp": "Identity-Aware Proxy",
+      "azure": "Entra Private Access",
+      "oci": "ZPR + Bastion"
+    },
+    {
+      "category": "Migration",
+      "capability": "DR orchestration",
+      "explanation": "Plan, test, and run failover of whole app stacks to another region.",
+      "aws": "Elastic Disaster Recovery",
+      "gcp": "Backup and DR",
+      "azure": "Site Recovery",
+      "oci": "Full Stack DR"
+    },
+    {
+      "category": "Migration",
+      "capability": "Mainframe modernization",
+      "explanation": "Rehost, replatform, or refactor legacy mainframe applications.",
+      "aws": "Mainframe Modernization",
+      "gcp": "Mainframe Assessment Tool",
+      "azure": "— no dedicated service; partners plus Azure Migrate",
+      "oci": "— no dedicated service; partners handle rehosting"
+    },
+    {
+      "category": "Migration",
+      "capability": "Migration assessment",
+      "explanation": "Inventory, cost, and plan a migration before moving anything.",
+      "aws": "Migration Evaluator",
+      "gcp": "Migration Center",
+      "azure": "Azure Migrate",
+      "oci": "Cloud Migration Advisor"
+    },
+    {
+      "category": "Migration",
+      "capability": "Server lift-and-shift",
+      "explanation": "Replicate live VMs/apps to the cloud continuously, then cut over.",
+      "aws": "Application Migration Service",
+      "gcp": "Migrate to Virtual Machines",
+      "azure": "Azure Migrate",
+      "oci": "Oracle Cloud Migrations"
+    },
+    {
+      "category": "Management & Governance",
+      "capability": "Architecture review",
+      "explanation": "Structured checklist against the provider's well-architected pillars.",
+      "aws": "Well-Architected Tool",
+      "gcp": "Architecture Framework",
+      "azure": "Well-Architected Review",
+      "oci": "Cloud Advisor"
+    },
+    {
+      "category": "Management & Governance",
+      "capability": "Chaos engineering",
+      "explanation": "Inject controlled failures to test resilience.",
+      "aws": "Fault Injection Simulator",
+      "gcp": "— no managed chaos service; open-source Chaos Toolkit",
+      "azure": "Chaos Studio",
+      "oci": "— no managed chaos service; fault injection on OKE"
+    },
+    {
+      "category": "Management & Governance",
+      "capability": "Cost management",
+      "explanation": "Track spend, set budgets/alerts, forecast, and optimize.",
+      "aws": "Cost Explorer + Budgets",
+      "gcp": "Cloud Billing + Budgets",
+      "azure": "Cost Management",
+      "oci": "Cost Management"
+    },
+    {
+      "category": "Management & Governance",
+      "capability": "Distributed tracing",
+      "explanation": "Follow one request across services with timing and errors.",
+      "aws": "X-Ray",
+      "gcp": "Cloud Trace",
+      "azure": "Application Insights",
+      "oci": "APM"
+    },
+    {
+      "category": "Management & Governance",
+      "capability": "Infrastructure as code",
+      "explanation": "Define infrastructure declaratively and apply it repeatably.",
+      "aws": "CloudFormation / CDK",
+      "gcp": "Infrastructure Manager",
+      "azure": "ARM / Bicep",
+      "oci": "Resource Manager"
+    },
+    {
+      "category": "Management & Governance",
+      "capability": "Log management",
+      "explanation": "Central log ingest, search, and retention.",
+      "aws": "CloudWatch Logs",
+      "gcp": "Cloud Logging",
+      "azure": "Log Analytics",
+      "oci": "OCI Logging"
+    },
+    {
+      "category": "Management & Governance",
+      "capability": "Metrics & alerting",
+      "explanation": "Time-series metrics, dashboards, and threshold or anomaly alarms.",
+      "aws": "CloudWatch",
+      "gcp": "Cloud Monitoring",
+      "azure": "Azure Monitor",
+      "oci": "OCI Monitoring"
+    },
+    {
+      "category": "Management & Governance",
+      "capability": "Patch management",
+      "explanation": "Inventory OS/software versions and roll out updates.",
+      "aws": "Systems Manager",
+      "gcp": "VM Manager",
+      "azure": "Update Manager",
+      "oci": "Fleet App Management"
+    },
+    {
+      "category": "Management & Governance",
+      "capability": "Resource inventory",
+      "explanation": "Query and audit every resource and its configuration.",
+      "aws": "Config / Resource Explorer",
+      "gcp": "Cloud Asset Inventory",
+      "azure": "Resource Graph",
+      "oci": "OCI Search"
+    },
+    {
+      "category": "Management & Governance",
+      "capability": "Right-sizing advice",
+      "explanation": "Recommendations to resize or retire underused resources.",
+      "aws": "Compute Optimizer",
+      "gcp": "Recommender",
+      "azure": "Azure Advisor",
+      "oci": "Cloud Advisor"
+    },
+    {
+      "category": "Serverless & Integration",
+      "capability": "API gateway",
+      "explanation": "Managed front door for APIs: routing, auth, throttling.",
+      "aws": "API Gateway",
+      "gcp": "API Gateway",
+      "azure": "API Management",
+      "oci": "OCI API Gateway"
+    },
+    {
+      "category": "Serverless & Integration",
+      "capability": "Event bus",
+      "explanation": "Route events from many sources to many targets by rules.",
+      "aws": "EventBridge",
+      "gcp": "Eventarc",
+      "azure": "Event Grid",
+      "oci": "Events"
+    },
+    {
+      "category": "Serverless & Integration",
+      "capability": "Full API management",
+      "explanation": "Developer portal, quotas, analytics, and policy over APIs.",
+      "aws": "API Gateway + WAF",
+      "gcp": "Apigee",
+      "azure": "API Management",
+      "oci": "OCI API Gateway"
+    },
+    {
+      "category": "Serverless & Integration",
+      "capability": "iPaaS / connectors",
+      "explanation": "Prebuilt connectors to move data between SaaS apps and cloud.",
+      "aws": "AppFlow",
+      "gcp": "Application Integration",
+      "azure": "Logic Apps",
+      "oci": "Oracle Integration Cloud"
+    },
+    {
+      "category": "Serverless & Integration",
+      "capability": "Managed Kafka",
+      "explanation": "Provider-run Kafka for high-throughput event streams.",
+      "aws": "MSK",
+      "gcp": "Managed Service for Apache Kafka",
+      "azure": "Event Hubs (Kafka)",
+      "oci": "OCI Streaming (Kafka API)"
+    },
+    {
+      "category": "Serverless & Integration",
+      "capability": "Message queue",
+      "explanation": "Durable queue decoupling producers from consumers.",
+      "aws": "SQS",
+      "gcp": "Cloud Tasks",
+      "azure": "Queue Storage / Service Bus",
+      "oci": "OCI Queue"
+    },
+    {
+      "category": "Serverless & Integration",
+      "capability": "Pub/sub notifications",
+      "explanation": "Fan-out messages to many subscribers (push, SMS, webhook).",
+      "aws": "SNS",
+      "gcp": "Pub/Sub",
+      "azure": "Event Grid",
+      "oci": "Notifications"
+    },
+    {
+      "category": "Serverless & Integration",
+      "capability": "Real-time web push",
+      "explanation": "Push live updates to browsers/mobile over WebSocket.",
+      "aws": "AppSync subscriptions",
+      "gcp": "Firebase",
+      "azure": "SignalR Service",
+      "oci": "— no managed WebSocket push; run a socket tier on OKE"
+    },
+    {
+      "category": "Serverless & Integration",
+      "capability": "Streaming ingestion",
+      "explanation": "Capture continuous event streams into storage or analytics.",
+      "aws": "Kinesis Data Streams",
+      "gcp": "Pub/Sub",
+      "azure": "Event Hubs",
+      "oci": "OCI Streaming"
+    },
+    {
+      "category": "Serverless & Integration",
+      "capability": "Workflow orchestration",
+      "explanation": "Chain steps, retries, and branching into durable workflows.",
+      "aws": "Step Functions",
+      "gcp": "Workflows",
+      "azure": "Logic Apps",
+      "oci": "OIC / Process Automation"
+    },
+    {
+      "category": "Analytics & Data",
+      "capability": "BI & dashboards",
+      "explanation": "Visualize curated data as dashboards and reports.",
+      "aws": "QuickSight",
+      "gcp": "Looker / Looker Studio",
+      "azure": "Power BI",
+      "oci": "Oracle Analytics Cloud"
+    },
+    {
+      "category": "Analytics & Data",
+      "capability": "Data catalog & governance",
+      "explanation": "Searchable inventory of datasets with lineage and access control.",
+      "aws": "Lake Formation + Glue Catalog",
+      "gcp": "Dataplex",
+      "azure": "Microsoft Purview",
+      "oci": "OCI Data Catalog"
+    },
+    {
+      "category": "Analytics & Data",
+      "capability": "Data sharing / exchange",
+      "explanation": "Share datasets with partners without copying them.",
+      "aws": "Data Exchange",
+      "gcp": "Analytics Hub",
+      "azure": "Data Share",
+      "oci": "— no data exchange; pre-authenticated Object Storage requests"
+    },
+    {
+      "category": "Analytics & Data",
+      "capability": "ETL / data integration",
+      "explanation": "Extract, transform, and load data between stores on a schedule.",
+      "aws": "Glue",
+      "gcp": "Dataflow + Data Fusion",
+      "azure": "Data Factory",
+      "oci": "OCI Data Integration"
+    },
+    {
+      "category": "Analytics & Data",
+      "capability": "Managed Airflow",
+      "explanation": "Provider-run Apache Airflow for DAG scheduling.",
+      "aws": "MWAA",
+      "gcp": "Cloud Composer",
+      "azure": "— no managed Airflow; Data Factory or Databricks workflows",
+      "oci": "— no managed Airflow; Data Integration or Data Flow pipelines"
+    },
+    {
+      "category": "Analytics & Data",
+      "capability": "Managed Spark",
+      "explanation": "Run Apache Spark clusters without managing nodes.",
+      "aws": "EMR / EMR Serverless",
+      "gcp": "Dataproc",
+      "azure": "Databricks / HDInsight",
+      "oci": "OCI Data Flow"
+    },
+    {
+      "category": "Analytics & Data",
+      "capability": "Privacy-safe collaboration",
+      "explanation": "Joint analysis across organizations without exposing raw data.",
+      "aws": "Clean Rooms",
+      "gcp": "BigQuery sharing controls",
+      "azure": "Fabric data mesh",
+      "oci": "— no clean room; Data Safe plus compartment isolation"
+    },
+    {
+      "category": "Analytics & Data",
+      "capability": "Stream processing",
+      "explanation": "Continuous SQL or code over unbounded event streams.",
+      "aws": "Managed Flink",
+      "gcp": "Dataflow",
+      "azure": "Stream Analytics",
+      "oci": "— no managed Flink; Streaming plus Data Flow cover it"
+    },
+    {
+      "category": "AI & ML",
+      "capability": "AI coding assistant",
+      "explanation": "Inline code completion and generation in the IDE.",
+      "aws": "Amazon Q Developer",
+      "gcp": "Gemini Code Assist",
+      "azure": "GitHub Copilot",
+      "oci": "Oracle Code Assist"
+    },
+    {
+      "category": "AI & ML",
+      "capability": "Anomaly detection",
+      "explanation": "Flag outliers in time series or events automatically.",
+      "aws": "Lookout for Metrics",
+      "gcp": "Timeseries Insights",
+      "azure": "Azure AI Anomaly Detector",
+      "oci": "OCI Anomaly Detection"
+    },
+    {
+      "category": "AI & ML",
+      "capability": "Conversational agents",
+      "explanation": "Design and deploy voice/text bots with intents and slots.",
+      "aws": "Lex",
+      "gcp": "Dialogflow CX",
+      "azure": "Azure AI Bot Service",
+      "oci": "OCI Digital Assistant"
+    },
+    {
+      "category": "AI & ML",
+      "capability": "Document extraction",
+      "explanation": "Pull text, forms, and tables out of PDFs and scans.",
+      "aws": "Textract",
+      "gcp": "Document AI",
+      "azure": "Document Intelligence",
+      "oci": "Document Understanding"
+    },
+    {
+      "category": "AI & ML",
+      "capability": "End-to-end ML platform",
+      "explanation": "Build, train, tune, deploy, and monitor models in one place.",
+      "aws": "SageMaker",
+      "gcp": "Vertex AI",
+      "azure": "Azure Machine Learning",
+      "oci": "OCI Data Science"
+    },
+    {
+      "category": "AI & ML",
+      "capability": "Enterprise search",
+      "explanation": "Search internal documents and wikis with relevance ranking.",
+      "aws": "Kendra",
+      "gcp": "Vertex AI Search",
+      "azure": "Azure AI Search",
+      "oci": "OCI Search"
+    },
+    {
+      "category": "AI & ML",
+      "capability": "Forecasting",
+      "explanation": "Predict future values from historical time series.",
+      "aws": "Forecast",
+      "gcp": "Vertex AI Forecast",
+      "azure": "Fabric forecasting",
+      "oci": "OCI Forecasting"
+    },
+    {
+      "category": "AI & ML",
+      "capability": "Foundation model access",
+      "explanation": "Call hosted LLMs and diffusion models via API.",
+      "aws": "Bedrock",
+      "gcp": "Vertex AI (Gemini)",
+      "azure": "Azure OpenAI",
+      "oci": "OCI Generative AI"
+    },
+    {
+      "category": "AI & ML",
+      "capability": "Human review loop",
+      "explanation": "Route low-confidence ML predictions to people for review.",
+      "aws": "Augmented AI (A2I)",
+      "gcp": "— no A2I equivalent; Document AI review or build on Pub/Sub",
+      "azure": "— no review-loop service; Azure AI Foundry plus Functions",
+      "oci": "— no review-loop service; build on OCI Functions"
+    },
+    {
+      "category": "AI & ML",
+      "capability": "NLP",
+      "explanation": "Detect entities, sentiment, language, and topics in text.",
+      "aws": "Comprehend",
+      "gcp": "Natural Language API",
+      "azure": "Azure AI Language",
+      "oci": "OCI Language"
+    },
+    {
+      "category": "AI & ML",
+      "capability": "Recommendations",
+      "explanation": "Personalized product/content suggestions from behavior data.",
+      "aws": "Personalize",
+      "gcp": "Recommendations AI",
+      "azure": "Azure AI Personalizer",
+      "oci": "— no recommender service; OCI Data Science builds one"
+    },
+    {
+      "category": "AI & ML",
+      "capability": "Speech-to-text / TTS",
+      "explanation": "Convert speech to text and text to natural speech.",
+      "aws": "Transcribe + Polly",
+      "gcp": "Speech-to-Text + TTS",
+      "azure": "Azure AI Speech",
+      "oci": "OCI Speech"
+    },
+    {
+      "category": "AI & ML",
+      "capability": "Vision / image AI",
+      "explanation": "Detect objects, faces, labels, and text in images and video.",
+      "aws": "Rekognition",
+      "gcp": "Vision AI",
+      "azure": "Azure AI Vision",
+      "oci": "OCI Vision"
+    },
+    {
+      "category": "DevOps & Developer",
+      "capability": "Artifact repository",
+      "explanation": "Store packages (npm, Maven, PyPI) and container images.",
+      "aws": "CodeArtifact",
+      "gcp": "Artifact Registry",
+      "azure": "Azure Artifacts",
+      "oci": "OCIR"
+    },
+    {
+      "category": "DevOps & Developer",
+      "capability": "Browser shell",
+      "explanation": "Pre-authenticated CLI shell in the browser with cloud tooling installed.",
+      "aws": "CloudShell",
+      "gcp": "Cloud Shell",
+      "azure": "Cloud Shell",
+      "oci": "OCI Cloud Shell"
+    },
+    {
+      "category": "DevOps & Developer",
+      "capability": "CD / release",
+      "explanation": "Progressive rollout of artifacts to environments with gates and rollback.",
+      "aws": "CodeDeploy + CodePipeline",
+      "gcp": "Cloud Deploy",
+      "azure": "Azure Pipelines",
+      "oci": "OCI DevOps"
+    },
+    {
+      "category": "DevOps & Developer",
+      "capability": "CI builds",
+      "explanation": "Compile, test, and package code on every commit.",
+      "aws": "CodeBuild",
+      "gcp": "Cloud Build",
+      "azure": "Azure Pipelines",
+      "oci": "OCI DevOps"
+    },
+    {
+      "category": "DevOps & Developer",
+      "capability": "Cloud IDE",
+      "explanation": "Browser or managed remote dev environment with cloud SDKs preinstalled.",
+      "aws": "Cloud9 (deprecated)",
+      "gcp": "Cloud Workstations",
+      "azure": "VS Code / Codespaces",
+      "oci": "OCI Code Editor"
+    },
+    {
+      "category": "DevOps & Developer",
+      "capability": "Git hosting",
+      "explanation": "Managed Git repositories with pull requests and access control.",
+      "aws": "CodeCommit (deprecated)",
+      "gcp": "Cloud Source Repositories",
+      "azure": "Azure Repos",
+      "oci": "— DevOps code repositories exist, but most teams use GitHub"
+    },
+    {
+      "category": "DevOps & Developer",
+      "capability": "Supply chain security",
+      "explanation": "Sign images and verify provenance before deployment.",
+      "aws": "Signer + Inspector",
+      "gcp": "Binary Authorization",
+      "azure": "Defender for Containers",
+      "oci": "— no signing service; registry scanning plus policies"
+    },
+    {
+      "category": "Media & End User",
+      "capability": "Contact center",
+      "explanation": "Cloud call/chat routing with agents, IVR, and analytics.",
+      "aws": "Connect",
+      "gcp": "Contact Center AI",
+      "azure": "Dynamics 365 CC",
+      "oci": "OCI + Fusion CX"
+    },
+    {
+      "category": "Media & End User",
+      "capability": "Email sending",
+      "explanation": "Transactional and bulk email delivery with bounce and reputation handling.",
+      "aws": "SES",
+      "gcp": "— no first-party ESP; partners such as SendGrid or Mailgun",
+      "azure": "Communication Services",
+      "oci": "— no first-party ESP; Eloqua or a third-party sender"
+    },
+    {
+      "category": "Media & End User",
+      "capability": "Game backend",
+      "explanation": "Managed game servers, matchmaking, and player services.",
+      "aws": "GameLift",
+      "gcp": "— no managed game backend; build on GKE or Agones",
+      "azure": "PlayFab",
+      "oci": "— no managed game backend; self-host on OKE"
+    },
+    {
+      "category": "Media & End User",
+      "capability": "Video streaming",
+      "explanation": "Ingest, transcode, package, and deliver live or VOD video.",
+      "aws": "IVS / MediaLive",
+      "gcp": "Live Stream API",
+      "azure": "- (Media retired)",
+      "oci": "Media Streams"
+    },
+    {
+      "category": "Media & End User",
+      "capability": "Virtual desktop",
+      "explanation": "Hosted Windows/Linux desktops streamed to any device.",
+      "aws": "WorkSpaces",
+      "gcp": "— no first-party VDI; partners such as Citrix run on GCP",
+      "azure": "Azure Virtual Desktop",
+      "oci": "— no first-party VDI; partners or Oracle VDI on OCI"
+    },
+    {
+      "category": "Edge & Hybrid",
+      "capability": "Cloud in your data center",
+      "explanation": "Provider-operated hardware and APIs in your own facility.",
+      "aws": "Outposts",
+      "gcp": "Distributed Cloud Hosted",
+      "azure": "Azure Stack HCI",
+      "oci": "Cloud@Customer"
+    },
+    {
+      "category": "Edge & Hybrid",
+      "capability": "Hybrid control plane",
+      "explanation": "Manage on-prem and other-cloud resources through the provider's console/API.",
+      "aws": "Outposts + SSM",
+      "gcp": "GKE Enterprise",
+      "azure": "Azure Arc",
+      "oci": "Cloud@Customer"
+    },
+    {
+      "category": "Edge & Hybrid",
+      "capability": "Managed blockchain",
+      "explanation": "Hosted ledger/consensus network nodes.",
+      "aws": "Managed Blockchain",
+      "gcp": "— no managed ledger; self-hosted Fabric on GKE",
+      "azure": "— no managed ledger; Confidential Ledger covers audit use",
+      "oci": "Blockchain Platform"
+    },
+    {
+      "category": "Edge & Hybrid",
+      "capability": "Metro / low-latency zone",
+      "explanation": "Cloud region extension close to a metro area for low-latency workloads.",
+      "aws": "Local Zones",
+      "gcp": "Edge zones",
+      "azure": "Extended zones",
+      "oci": "— no metro zones; use an availability domain close by"
+    },
+    {
+      "category": "Edge & Hybrid",
+      "capability": "Quantum computing",
+      "explanation": "Access to quantum processors and simulators via cloud API.",
+      "aws": "Braket",
+      "gcp": "— no quantum hardware; Cirq simulators run on Cloud",
+      "azure": "Azure Quantum",
+      "oci": "— no quantum service; run simulators on GPU shapes"
+    },
+    {
+      "category": "Edge & Hybrid",
+      "capability": "Satellite ground station",
+      "explanation": "Schedule antenna time to downlink satellite data into cloud.",
+      "aws": "Ground Station",
+      "gcp": "— no ground station; partners downlink into Cloud Storage",
+      "azure": "Azure Orbital",
+      "oci": "— no ground station; partners downlink into Object Storage"
+    },
+    {
+      "category": "IoT & Specialized",
+      "capability": "Digital twins",
+      "explanation": "Live models of physical assets built from sensor telemetry.",
+      "aws": "TwinMaker",
+      "gcp": "— no digital-twin service; build on BigQuery and Looker",
+      "azure": "Azure Digital Twins",
+      "oci": "— no digital-twin service; Oracle Database plus APEX"
+    },
+    {
+      "category": "IoT & Specialized",
+      "capability": "Industrial monitoring",
+      "explanation": "Vibration/temperature sensors and anomaly alerts for machinery.",
+      "aws": "Monitron / Lookout",
+      "gcp": "— no industrial monitoring; partner sensors into Pub/Sub",
+      "azure": "— no first-party sensors; Azure IoT plus partner hardware",
+      "oci": "— no industrial monitoring; OCI IoT plus partner sensors"
+    },
+    {
+      "category": "IoT & Specialized",
+      "capability": "IoT analytics",
+      "explanation": "Ingest, enrich, and query device telemetry at scale.",
+      "aws": "IoT Analytics",
+      "gcp": "— no IoT analytics product; Pub/Sub plus Dataflow and BigQuery",
+      "azure": "IoT Central",
+      "oci": "— no IoT analytics product; Streaming plus Data Lakehouse"
+    },
+    {
+      "category": "IoT & Specialized",
+      "capability": "IoT device broker",
+      "explanation": "MQTT/HTTPS endpoint devices connect to for messages and shadow state.",
+      "aws": "IoT Core",
+      "gcp": "- (retired 2023)",
+      "azure": "IoT Hub",
+      "oci": "OCI IoT"
+    },
+    {
+      "category": "IoT & Specialized",
+      "capability": "IoT edge runtime",
+      "explanation": "Run local compute and ML on gateway devices, sync with cloud.",
+      "aws": "IoT Greengrass",
+      "gcp": "— no first-party edge runtime; Coral or open-source EdgeX",
+      "azure": "IoT Edge",
+      "oci": "— no edge runtime product; Roving Edge nodes run OCI locally"
+    }
+  ]
+}

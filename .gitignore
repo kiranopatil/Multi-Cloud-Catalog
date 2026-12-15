@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# local server state
+.serve.pid
+serve.log
+nohup.out
+
+# packaged builds
+multicloud-site.zip
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

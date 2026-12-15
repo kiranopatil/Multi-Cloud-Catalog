@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Cloud Catalog</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+try {
+  var t = localStorage.getItem("theme");
+  if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", t);
+} catch (err) {}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <span class="dots"><i class="d-aws"></i><i class="d-gcp"></i><i class="d-azure"></i><i class="d-oci"></i></span>
+      <span class="brand-txt">Multi-Cloud Catalog</span>
+    </a>
+    <nav class="nav"><a class="nav-link active" href="index.html">Overview</a>
+<a class="nav-link" href="aws.html">AWS</a>
+<a class="nav-link" href="gcp.html">GCP</a>
+<a class="nav-link" href="azure.html">Azure</a>
+<a class="nav-link" href="oci.html">OCI</a>
+<a class="nav-link" href="vs.html">Compare</a></nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle theme">◐</button>
+  </div>
+</header>
+<main class="wrap">
+
+
+<section class="hero">
+  <h1>A field guide to <span class="grad">every cloud service</span> that matters.</h1>
+  <p class="hero-sub">722 services across AWS, Google Cloud, Azure and Oracle Cloud —
+  grouped into 14 categories, with 148 capability mappings so you can translate between them.</p>
+  <div class="hero-actions">
+    <a class="btn primary" href="vs.html">Compare all four →</a>
+    <a class="btn" href="aws.html">Start with AWS</a>
+  </div>
+</section>
+
+<section class="grid cards"><a class="card" href="aws.html" style="--pc:#ff9900"><div class="card-top"><span class="pdot"></span><h2>AWS</h2></div><p class="card-name">Amazon Web Services</p><p class="card-n">237<span>services</span></p><p class="card-top3"><b>Security &amp; Identity</b> is the biggest area with 31 services · 219 active</p><span class="card-go">Browse →</span></a><a class="card" href="gcp.html" style="--pc:#4285f4"><div class="card-top"><span class="pdot"></span><h2>GCP</h2></div><p class="card-name">Google Cloud</p><p class="card-n">168<span>services</span></p><p class="card-top3"><b>Security &amp; Identity</b> is the biggest area with 28 services · 164 active</p><span class="card-go">Browse →</span></a><a class="card" href="azure.html" style="--pc:#0078d4"><div class="card-top"><span class="pdot"></span><h2>Azure</h2></div><p class="card-name">Microsoft Azure</p><p class="card-n">184<span>services</span></p><p class="card-top3"><b>Security &amp; Identity</b> is the biggest area with 26 services · 176 active</p><span class="card-go">Browse →</span></a><a class="card" href="oci.html" style="--pc:#c74634"><div class="card-top"><span class="pdot"></span><h2>OCI</h2></div><p class="card-name">Oracle Cloud</p><p class="card-n">133<span>services</span></p><p class="card-top3"><b>Networking</b> is the biggest area with 18 services · 133 active</p><span class="card-go">Browse →</span></a></section>
+
+<section class="split">
+  <div class="panel">
+    <h2>Services by category</h2>
+    <div class="bars"><div class="bar-row"><span class="bar-lbl">Compute</span><span class="bar-track"><span class="bar-fill" style="width:63%"></span></span><span class="bar-n">64</span></div><div class="bar-row"><span class="bar-lbl">Storage</span><span class="bar-track"><span class="bar-fill" style="width:51%"></span></span><span class="bar-n">52</span></div><div class="bar-row"><span class="bar-lbl">Database</span><span class="bar-track"><span class="bar-fill" style="width:48%"></span></span><span class="bar-n">49</span></div><div class="bar-row"><span class="bar-lbl">Networking</span><span class="bar-track"><span class="bar-fill" style="width:79%"></span></span><span class="bar-n">81</span></div><div class="bar-row"><span class="bar-lbl">Security &amp; Identity</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-n">102</span></div><div class="bar-row"><span class="bar-lbl">Migration</span><span class="bar-track"><span class="bar-fill" style="width:23%"></span></span><span class="bar-n">23</span></div><div class="bar-row"><span class="bar-lbl">Management &amp; Governance</span><span class="bar-track"><span class="bar-fill" style="width:78%"></span></span><span class="bar-n">80</span></div><div class="bar-row"><span class="bar-lbl">Serverless &amp; Integration</span><span class="bar-track"><span class="bar-fill" style="width:40%"></span></span><span class="bar-n">41</span></div><div class="bar-row"><span class="bar-lbl">Analytics &amp; Data</span><span class="bar-track"><span class="bar-fill" style="width:47%"></span></span><span class="bar-n">48</span></div><div class="bar-row"><span class="bar-lbl">AI &amp; ML</span><span class="bar-track"><span class="bar-fill" style="width:77%"></span></span><span class="bar-n">79</span></div><div class="bar-row"><span class="bar-lbl">DevOps &amp; Developer</span><span class="bar-track"><span class="bar-fill" style="width:32%"></span></span><span class="bar-n">33</span></div><div class="bar-row"><span class="bar-lbl">Media &amp; End User</span><span class="bar-track"><span class="bar-fill" style="width:26%"></span></span><span class="bar-n">27</span></div><div class="bar-row"><span class="bar-lbl">Edge &amp; Hybrid</span><span class="bar-track"><span class="bar-fill" style="width:12%"></span></span><span class="bar-n">12</span></div><div class="bar-row"><span class="bar-lbl">IoT &amp; Specialized</span><span class="bar-track"><span class="bar-fill" style="width:30%"></span></span><span class="bar-n">31</span></div></div>
+  </div>
+  <div class="panel">
+    <h2>Status right now</h2>
+    <div class="status-grid">
+      <div><b>692</b><span>active</span></div>
+      <div><b>3</b><span>legacy</span></div>
+      <div><b>9</b><span>deprecated</span></div>
+      <div><b>18</b><span>retired</span></div>
+    </div>
+    <h2 class="mt">Watch out for</h2>
+    <ul class="dead-list"><li><span class="dead-top"><span class="badge b-retired">retired</span><span class="dead-svc">App Mesh</span><span class="dead-prov">AWS</span></span><span class="dead-note">End of support September 2026; move to VPC Lattice or an Istio-based mesh</span></li><li><span class="dead-top"><span class="badge b-deprecated">deprecated</span><span class="dead-svc">Cloud9</span><span class="dead-prov">AWS</span></span><span class="dead-note">Closed to new customers; use CodeCatalyst or a local IDE</span></li><li><span class="dead-top"><span class="badge b-deprecated">deprecated</span><span class="dead-svc">CodeCommit</span><span class="dead-prov">AWS</span></span><span class="dead-note">Closed to new customers in 2024; existing repositories keep working</span></li><li><span class="dead-top"><span class="badge b-deprecated">deprecated</span><span class="dead-svc">CodeGuru</span><span class="dead-prov">AWS</span></span><span class="dead-note">Closed to new customers; Amazon Q Developer covers code review</span></li><li><span class="dead-top"><span class="badge b-retired">retired</span><span class="dead-svc">CodeStar</span><span class="dead-prov">AWS</span></span><span class="dead-note">Discontinued July 2024; replaced by CodeCatalyst</span></li><li><span class="dead-top"><span class="badge b-deprecated">deprecated</span><span class="dead-svc">Data Pipeline</span><span class="dead-prov">AWS</span></span><span class="dead-note">Maintenance mode only; use Step Functions or Glue for new pipelines</span></li><li><span class="dead-top"><span class="badge b-retired">retired</span><span class="dead-svc">Elemental MediaStore</span><span class="dead-prov">AWS</span></span><span class="dead-note">Retired November 2024; S3 with CloudFront covers the same role</span></li><li><span class="dead-top"><span class="badge b-retired">retired</span><span class="dead-svc">Honeycode</span><span class="dead-prov">AWS</span></span><span class="dead-note">Shut down in 2024 with no migration path offered</span></li><li><span class="dead-top"><span class="badge b-retired">retired</span><span class="dead-svc">Kinesis Data Analytics</span><span class="dead-prov">AWS</span></span><span class="dead-note">Superseded by Amazon Managed Service for Apache Flink</span></li><li><span class="dead-top"><span class="badge b-retired">retired</span><span class="dead-svc">OpsWorks</span><span class="dead-prov">AWS</span></span><span class="dead-note">Chef and Puppet services reached end of life in May 2024</span></li><li><span class="dead-top"><span class="badge b-retired">retired</span><span class="dead-svc">QLDB</span><span class="dead-prov">AWS</span></span><span class="dead-note">End of support July 2025; pair Aurora or DynamoDB with an audit trail instead</span></li><li><span class="dead-top"><span class="badge b-retired">retired</span><span class="dead-svc">RoboMaker</span><span class="dead-prov">AWS</span></span><span class="dead-note">End of support September 2025; no direct replacement for simulation</span></li><li><span class="dead-top"><span class="badge b-retired">retired</span><span class="dead-svc">S3 Object Lambda</span><span class="dead-prov">AWS</span></span><span class="dead-note">End of support November 2025; use Lambda with S3 events instead</span></li><li><span class="dead-top"><span class="badge b-deprecated">deprecated</span><span class="dead-svc">Server Migration Service</span><span class="dead-prov">AWS</span></span><span class="dead-note">Closed to new customers; Application Migration Service (MGN) replaces it</span></li><li><span class="dead-top"><span class="badge b-retired">retired</span><span class="dead-svc">Snowmobile</span><span class="dead-prov">AWS</span></span><span class="dead-note">Discontinued in 2024; large transfers now go through Snowball Edge</span></li><li><span class="dead-top"><span class="badge b-deprecated">deprecated</span><span class="dead-svc">Wickr</span><span class="dead-prov">AWS</span></span><span class="dead-note">Consumer Wickr was shut down; enterprise Wickr is being wound down</span></li><li><span class="dead-top"><span class="badge b-retired">retired</span><span class="dead-svc">WorkDocs</span><span class="dead-prov">AWS</span></span><span class="dead-note">End of life April 2025; migrate content to S3 or SharePoint</span></li><li><span class="dead-top"><span class="badge b-retired">retired</span><span class="dead-svc">Cloud IoT Core</span><span class="dead-prov">GCP</span></span><span class="dead-note">Shut down August 2023 with no first-party broker replacement</span></li><li><span class="dead-top"><span class="badge b-deprecated">deprecated</span><span class="dead-svc">Container Registry</span><span class="dead-prov">GCP</span></span><span class="dead-note">Frozen in favour of Artifact Registry; migrate existing images</span></li><li><span class="dead-top"><span class="badge b-retired">retired</span><span class="dead-svc">Azure Blueprints</span><span class="dead-prov">Azure</span></span><span class="dead-note">Retired July 2026; use Template Specs and Deployment Stacks</span></li><li><span class="dead-top"><span class="badge b-deprecated">deprecated</span><span class="dead-svc">Azure Cache for Redis</span><span class="dead-prov">Azure</span></span><span class="dead-note">Older service being retired; migrate to Azure Managed Redis</span></li><li><span class="dead-top"><span class="badge b-deprecated">deprecated</span><span class="dead-svc">Azure CDN</span><span class="dead-prov">Azure</span></span><span class="dead-note">Being consolidated into Azure Front Door; start new work there</span></li><li><span class="dead-top"><span class="badge b-retired">retired</span><span class="dead-svc">Azure Database for MariaDB</span><span class="dead-prov">Azure</span></span><span class="dead-note">Retired September 2025; migrate to MySQL Flexible Server</span></li><li><span class="dead-top"><span class="badge b-retired">retired</span><span class="dead-svc">Azure Kinect</span><span class="dead-prov">Azure</span></span><span class="dead-note">Discontinued in 2021; successors come from partners</span></li><li><span class="dead-top"><span class="badge b-retired">retired</span><span class="dead-svc">Azure Media Services</span><span class="dead-prov">Azure</span></span><span class="dead-note">Retired June 2024 with no first-party replacement</span></li><li><span class="dead-top"><span class="badge b-retired">retired</span><span class="dead-svc">Azure Percept</span><span class="dead-prov">Azure</span></span><span class="dead-note">Discontinued in 2023; edge AI now runs on Stack Edge or partner hardware</span></li><li><span class="dead-top"><span class="badge b-retired">retired</span><span class="dead-svc">Spatial Anchors</span><span class="dead-prov">Azure</span></span><span class="dead-note">Retired in 2024; Object Anchors continues for model-based AR</span></li></ul>
+  </div>
+</section>
+
+</main>
+<footer class="wrap foot">
+  <p>Generated 15 Dec 2026, 09:31 UTC from <code>multicloud-catalog/data/*.py</code> — edit the data, run <code>python3 build_site.py</code>.</p>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
