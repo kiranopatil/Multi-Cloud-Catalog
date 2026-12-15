@@ -11,6 +11,7 @@ Generated from the hand-curated data modules in `data/`. Re-run `python3 build.p
 | `out/comparison.json` | Capability matrix: one row per capability, 4 provider columns |
 | `out/comparison.csv` | Same matrix as CSV |
 | `out/COMPARISON.md` | Readable side-by-side tables by category |
+| `out/LIFECYCLE.md` | Every retired, deprecated and legacy service with its note |
 
 ## Website
 

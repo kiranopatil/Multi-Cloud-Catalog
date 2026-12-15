@@ -2,7 +2,7 @@
 
 AWS vs GCP vs Azure vs OCI, grouped by capability. 148 capabilities across 14 categories.
 
-`-` means the provider has no direct first-party equivalent.
+`-` marks a provider with no direct first-party equivalent; the cell then reads `— <what to use instead>`.
 
 ## Contents
 

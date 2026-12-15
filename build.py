@@ -66,6 +66,8 @@ def build_catalog():
                 # same service listed under another category: keep first as primary
                 if category != merged[key]["category"]:
                     merged[key]["also_in"].append(category)
+                else:
+                    problems.append(f"{pid}: duplicate row for {service!r} in {category!r}")
                 continue
 
             merged[key] = {
@@ -100,13 +102,27 @@ def build_catalog():
 def build_comparison():
     problems = []
     rows = []
+    seen = set()
     for row in equiv.ROWS:
         if len(row) != 7:
             problems.append(f"equiv: expected 7 fields, got {len(row)}: {row}")
             continue
         category, capability, explanation, a, g, z, o = row
+        if capability in seen:
+            problems.append(f"equiv: duplicate capability {capability!r}")
+        seen.add(capability)
         if category not in CATEGORIES:
             problems.append(f"equiv: unknown category {category!r} ({capability})")
+        for prov, cell in (("aws", a), ("gcp", g), ("azure", z), ("oci", o)):
+            if not cell.strip():
+                problems.append(f"equiv: empty {prov} cell for {capability!r}")
+            elif cell.strip() == "-":
+                problems.append(
+                    f"equiv: bare '-' in {prov} for {capability!r}; "
+                    "start the cell with an em-dash and add a workaround note"
+                )
+        if a.startswith("—") and g.startswith("—") and z.startswith("—") and o.startswith("—"):
+            problems.append(f"equiv: all four providers are gaps for {capability!r}")
         rows.append(
             {
                 "category": category,
@@ -125,7 +141,9 @@ def build_comparison():
 
 def write_csv(path, rows, fields):
     with path.open("w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=fields, quoting=csv.QUOTE_ALL)
+        writer = csv.DictWriter(
+            fh, fieldnames=fields, quoting=csv.QUOTE_ALL, lineterminator="\n"
+        )
         writer.writeheader()
         for r in rows:
             out = {}
@@ -150,7 +168,8 @@ def write_comparison_md(path, rows, records):
         f"AWS vs GCP vs Azure vs OCI, grouped by capability. "
         f"{len(rows)} capabilities across {len(present)} categories.",
         "",
-        "`-` means the provider has no direct first-party equivalent.",
+        "`-` marks a provider with no direct first-party equivalent; the cell then reads "
+        "`— <what to use instead>`.",
         "",
         "## Contents",
         "",
@@ -208,6 +227,7 @@ def write_readme(path, records, comparison):
         "| `out/comparison.json` | Capability matrix: one row per capability, 4 provider columns |",
         "| `out/comparison.csv` | Same matrix as CSV |",
         "| `out/COMPARISON.md` | Readable side-by-side tables by category |",
+        "| `out/LIFECYCLE.md` | Every retired, deprecated and legacy service with its note |",
         "",
         "## Website",
         "",
@@ -258,6 +278,60 @@ def write_readme(path, records, comparison):
         "App Mesh (Sep 2026), WorkDocs (Apr 2025), OpsWorks (May 2024); "
         "GCP Cloud IoT Core (Aug 2023); "
         "Azure Database for MariaDB (Sep 2025), Media Services (Jun 2024), Blueprints (Jul 2026).",
+        "",
+    ]
+    path.write_text("\n".join(lines), encoding="utf-8")
+
+
+def write_lifecycle_md(path, records):
+    from datetime import datetime, timezone
+
+    stamp = datetime.now(timezone.utc).strftime("%d %b %Y, %H:%M UTC")
+    groups = [
+        ("retired", "Retired", "Shut down, or past end of support."),
+        ("deprecated", "Deprecated", "Still running, but closed to new customers or no longer receiving features."),
+        ("legacy", "Legacy", "Superseded by a newer service; existing deployments keep working."),
+    ]
+
+    lines = [
+        "# Service lifecycle notes",
+        "",
+        f"Generated {stamp} from `data/*.py` by `build.py` — do not edit by hand.",
+        "",
+        f"Of {len(records)} services in the catalog, "
+        f"{sum(1 for r in records if r['status'] != 'active')} are not plain `active`.",
+        "",
+        "| Status | Count | Meaning |",
+        "|---|---|---|",
+    ]
+    for key, label, meaning in groups:
+        lines.append(f"| `{key}` | {sum(1 for r in records if r['status'] == key)} | {meaning} |")
+    lines.append(
+        f"| `active` | {sum(1 for r in records if r['status'] == 'active')} | Generally available. |"
+    )
+
+    for key, label, meaning in groups:
+        subset = [r for r in records if r["status"] == key]
+        if not subset:
+            continue
+        lines += ["", f"## {label}", "", meaning, ""]
+        lines += ["| Provider | Service | Category | Note |", "|---|---|---|---|"]
+        for r in sorted(subset, key=lambda r: (r["provider"], r["service"].lower())):
+            note = (r["note"] or "—").replace("|", "\\|")
+            lines.append(f"| {r['provider']} | {r['service']} | {r['category']} | {note} |")
+
+    lines += [
+        "",
+        "## How status is decided",
+        "",
+        "- `retired` — the service no longer accepts new work, or its published end-of-support",
+        "  date has passed as of the date above.",
+        "- `deprecated` — new customers cannot sign up, or the provider has announced a",
+        "  replacement and stopped adding features.",
+        "- `legacy` — still available and supported, but a newer service is the default choice.",
+        "- `active` — everything else, including services that were only renamed.",
+        "",
+        "Renamed services stay `active`; the former name lives in the note.",
         "",
     ]
     path.write_text("\n".join(lines), encoding="utf-8")
@@ -333,6 +407,7 @@ def main():
 
     write_comparison_md(OUT / "COMPARISON.md", comparison, records)
     write_readme(OUT / "README.md", records, comparison)
+    write_lifecycle_md(OUT / "LIFECYCLE.md", records)
 
     print(f"services:    {len(records)}")
     print(f"capabilities:{len(comparison)}")

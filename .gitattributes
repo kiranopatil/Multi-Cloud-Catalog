@@ -1,0 +1,21 @@
+# Keep line endings stable across platforms
+* text=auto eol=lf
+
+# Python and shell
+*.py   text eol=lf
+*.sh   text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+*.csv  text eol=lf
+*.yml  text eol=lf
+
+# Generated output: keep it out of GitHub's language statistics and diffs
+site/*.html        linguist-generated=true
+site/assets/*.css  linguist-generated=true
+site/assets/*.js   linguist-generated=true
+out/*.json         linguist-generated=true
+out/*.csv          linguist-generated=true
+out/*.md           linguist-generated=true
+
+# Binary
+*.zip binary

@@ -1,83 +1,105 @@
 # Multi-Cloud Catalog
 
-A categorized catalog of AWS, Google Cloud, Azure and Oracle Cloud services, plus a
-capability-by-capability comparison across all four.
+A categorized catalog of **722 services** across AWS, Google Cloud, Azure and Oracle
+Cloud, plus **148 capability-by-capability mappings** that translate between them.
 
-Everything is generated from hand-curated Python data modules, so the JSON, the CSV and
-the website can never drift apart.
+Everything — the website, the JSON, the CSV and the markdown — is generated from four
+Python data modules and one comparison table, so no output can drift from another.
 
-## Layout
+| | |
+|---|---|
+| Providers | AWS 237 · GCP 168 · Azure 184 · OCI 133 |
+| Catalogued services | 722 (692 active, 3 legacy, 9 deprecated, 18 retired) |
+| Compared capabilities | 148 across 14 categories |
+| Build dependencies | Python 3.9+ and nothing else |
+| Site runtime | Static HTML/CSS/JS, works from `file://` |
 
-```
-data/
-  aws.py     237 unique services
-  gcp.py     168 unique services
-  azure.py   184 unique services
-  oci.py     133 unique services
-  equiv.py   148 capability mappings
-build.py       -> out/   (JSON, CSV, markdown)
-build_site.py  -> site/  (static website)
-```
-
-Each service is a 5-tuple: `(category, service, description, status, note)`.
-Each comparison row is a 7-tuple: `(category, capability, explanation, aws, gcp, azure, oci)`.
-Services that legitimately span two categories are listed twice in the data and merged
-into one record with an `also_in` list.
-
-`status` is `active`, `legacy`, `deprecated` (closed to new customers) or `retired`
-(past end of support). As of Dec 2026 there are 18 retired and 9 deprecated entries.
-
-## Build
+## Quick start
 
 ```bash
-python3 build.py        # data artifacts  -> out/
-python3 build_site.py   # website         -> site/
-python3 build_single.py # one-file build  -> site/multicloud.html + site/standalone/index.html
+python3 build.py          # data artifacts  -> out/
+python3 build_site.py     # website         -> site/
+python3 build_single.py   # one-file build  -> site/multicloud.html
+
+cd site && python3 -m http.server 8080   # http://127.0.0.1:8080
 ```
 
-`build.py` validates categories and statuses and prints warnings for anything malformed.
+No virtualenv, no `pip install`, no Node. The build is plain standard-library Python.
 
-## Outputs
+## What you get
 
-| Path | What |
+| Output | What it is |
 |---|---|
+| `site/index.html` | Overview: per-provider cards, category totals, lifecycle warnings |
+| `site/aws.html` `gcp.html` `azure.html` `oci.html` | One filterable table per provider |
+| `site/vs.html` | Four-way capability matrix with a "gaps only" filter |
+| `site/multicloud.html` | All six pages in **one self-contained file** (450 KB, no external requests) |
 | `out/catalog.json` / `.csv` | Every service as a record |
 | `out/comparison.json` / `.csv` | Capability matrix, one row per capability |
-| `out/COMPARISON.md` | Readable side-by-side tables |
-| `out/README.md` | Counts and notes |
-| `site/index.html` | Overview, per-provider cards, retirements |
-| `site/aws.html` … `oci.html` | Per-provider service lists |
-| `site/vs.html` | Four-way comparison with gap filter |
-| `site/multicloud.html` | Everything above in **one self-contained file** |
-| `site/standalone/index.html` | Same file, named for drop-in hosting |
+| `out/COMPARISON.md` | Side-by-side tables grouped by category |
+| `out/LIFECYCLE.md` | Every retired, deprecated and legacy service, with its note |
+| `out/README.md` | Generated counts and caveats |
 
-## Viewing the site
+Search (`/` focuses), category chips, status filters, the gap-only toggle and the
+light/dark switch all run client-side. No API calls, no fonts, no CDN.
 
-The pages are fully static — open `site/index.html` directly, or serve it:
+## Documentation
 
-```bash
-cd site && python3 -m http.server 8080
-# http://127.0.0.1:8080
+| Document | Covers |
+|---|---|
+| [docs/DATA-MODEL.md](docs/DATA-MODEL.md) | Tuple formats, categories, statuses, the `also_in` merge rule |
+| [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | Adding a service or capability, writing style, validation |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the build pipeline fits together, and why it is generated |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Local hosting, `file://`, GitHub Pages, other static hosts |
+| [out/LIFECYCLE.md](out/LIFECYCLE.md) | The retirement table (generated) |
+| [CHANGELOG.md](CHANGELOG.md) | What changed and when |
+
+## Data lives in five files
+
+```
+data/aws.py     237 unique services
+data/gcp.py     168 unique services
+data/azure.py   184 unique services
+data/oci.py     133 unique services
+data/equiv.py   148 capability mappings
 ```
 
-Search (`/` to focus), category chips, status filter, gap-only toggle and a light/dark
-switch all run client-side. No build step, no dependencies, no network calls.
+A service is a 5-tuple `(category, service, description, status, note)`; a capability is
+a 7-tuple `(category, capability, explanation, aws, gcp, azure, oci)`. A service that
+genuinely spans two categories is listed twice in its provider file and merged into one
+record with an `also_in` list, so the counts above stay unique.
+
+Details and examples: [docs/DATA-MODEL.md](docs/DATA-MODEL.md).
+
+## Gap notes
+
+Where a provider has no first-party equivalent, the cell is not left blank — it says
+what people do instead:
+
+| Capability | Azure | OCI |
+|---|---|---|
+| Managed Airflow | — no managed Airflow; Data Factory or Databricks workflows | — no managed Airflow; Data Integration or Data Flow pipelines |
+| Human review loop | — no review-loop service; Azure AI Foundry plus Functions | — no review-loop service; build on OCI Functions |
+
+A cell starting with an em-dash is treated as a gap everywhere: it is styled and counted
+as missing, the "Only rows with a gap" filter matches it, and the note is carried into
+JSON, CSV and markdown unchanged.
 
 ## Git repository
 
-This directory is already a git repo on branch `main` with one commit. To publish it:
+This directory is a git repo on branch `main`. To publish it:
 
 ```bash
-# create an empty repo on your host first, then:
+# create an empty repo on your host first (no README, no license file):
 git remote add origin git@github.com:<you>/multicloud-catalog.git
 git push -u origin main
 ```
 
-Committed: `data/`, the three build scripts, `out/` and `site/`. Ignored: `__pycache__`,
-the local server's `.serve.pid` / `serve.log`, and `multicloud-site.zip`.
+Committed: `data/`, the build scripts, the docs, `out/` and `site/`.
+Ignored: `__pycache__/`, `.serve.pid`, `serve.log`, `multicloud-site.zip`.
 
 The commit was authored as `Multi-Cloud Catalog <catalog@localhost>` because no global
-git identity was configured. To use your own:
+git identity existed on the build machine:
 
 ```bash
 git config user.name "Your Name"
@@ -88,23 +110,39 @@ git commit --amend --reset-author --no-edit
 ### Automatic GitHub Pages deploy
 
 `.github/workflows/pages.yml` rebuilds everything from `data/` on every push to `main`
-and publishes `site/`. Enable it once in the repository settings:
+and publishes `site/`. Enable it once:
 
 **Settings → Pages → Build and deployment → Source: GitHub Actions**
 
-The site is then served at `https://<you>.github.io/multicloud-catalog/`. Delete the
-workflow file if you would rather publish `site/` by hand.
+The site is served at `https://<you>.github.io/multicloud-catalog/`. Delete the workflow
+if you would rather publish `site/` by hand — see
+[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-## Gap notes
+## Editing and rebuilding
 
-Cells with no first-party equivalent are not left blank. They read `— <what to do
-instead>`, e.g.:
+```bash
+$EDITOR data/aws.py                   # add or fix a service
+python3 build.py                      # validates, then writes out/
+python3 build_site.py && python3 build_single.py
+```
 
-| Capability | Azure |
-|---|---|
-| Managed Airflow | — no managed Airflow; Data Factory or Databricks workflows |
+`build.py` skips malformed rows, prints one warning per problem, and still writes the rest
+so you can inspect the result. Every build stamps the pages with a UTC date, so you can
+tell at a glance whether what you are looking at is current.
 
-The same text is carried through `comparison.json`, `comparison.csv` and
-`COMPARISON.md`, so a spreadsheet reader sees the workaround too. To change one, edit
-the cell in `data/equiv.py` — it must start with an em-dash to be styled and counted
-as a gap.
+One caveat: the timestamp lives in the committed HTML, so a rebuild shows seven modified
+`site/*.html` files with only that line changed. Commit or amend after rebuilding.
+
+## Accuracy
+
+The catalog is hand-curated from vendor documentation as of **December 2026**. Service
+names and lifecycle dates change constantly; treat `out/LIFECYCLE.md` as the place where
+"is this still a thing?" gets answered. Corrections are one-line edits to the relevant
+tuple.
+
+Service names and marks belong to their respective owners. This is an independent
+reference, not affiliated with Amazon, Google, Microsoft or Oracle.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
