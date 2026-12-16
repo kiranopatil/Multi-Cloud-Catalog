@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from build import build_catalog, build_comparison  # noqa: E402
+from build import build_catalog, build_comparison, print_problems  # noqa: E402
 from build_site import (  # noqa: E402
     CSS,
     META,
@@ -204,8 +204,9 @@ SINGLE_JS = r"""
 
 
 def main():
-    records, _ = build_catalog()
-    comparison, _ = build_comparison()
+    records, p1 = build_catalog()
+    comparison, p2 = build_comparison()
+    problems = p1 + p2
 
     tabs_html = "\n".join(
         f'<a class="nav-link" href="#{key}" data-tab="{key}">{label}</a>' for key, label in TABS
@@ -271,6 +272,9 @@ try {{
     standalone.write_text(html, encoding="utf-8")
     print(f"{standalone.relative_to(ROOT)}  {len(html.encode())/1024:.1f} KB")
 
+    print_problems(problems)
+    return 1 if problems else 0
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

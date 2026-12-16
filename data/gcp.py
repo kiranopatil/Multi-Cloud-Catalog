@@ -190,7 +190,7 @@ SERVICES = [
     ("DevOps & Developer", "Cloud Deploy", "Progressive delivery to GKE and Cloud Run with approvals", "active", ""),
     ("DevOps & Developer", "Artifact Registry", "Stores container images and language packages", "active", ""),
     ("DevOps & Developer", "Container Registry", "Legacy image registry, superseded by Artifact Registry", "deprecated", "Frozen in favour of Artifact Registry; migrate existing images"),
-    ("DevOps & Developer", "Cloud Source Repositories", "Managed Git repositories beside your builds", "active", ""),
+    ("DevOps & Developer", "Cloud Source Repositories", "Managed Git repositories beside your builds", "deprecated", "Closed to new customers June 2024; migrate to GitHub or GitLab"),
     ("DevOps & Developer", "Cloud Code", "IDE extensions for Kubernetes, Cloud Run, and Gemini", "active", ""),
     ("DevOps & Developer", "Cloud Shell", "Browser terminal with SDKs and persistent home storage", "active", ""),
     ("DevOps & Developer", "Cloud Workstations", "Managed, containerised developer environments", "active", ""),

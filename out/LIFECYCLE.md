@@ -1,15 +1,15 @@
 # Service lifecycle notes
 
-Generated 15 Dec 2026, 09:39 UTC from `data/*.py` by `build.py` — do not edit by hand.
+Generated 16 Dec 2026, 08:12 UTC from `data/*.py` by `build.py` — do not edit by hand.
 
-Of 722 services in the catalog, 30 are not plain `active`.
+Of 722 services in the catalog, 31 are not plain `active`.
 
 | Status | Count | Meaning |
 |---|---|---|
 | `retired` | 18 | Shut down, or past end of support. |
-| `deprecated` | 9 | Still running, but closed to new customers or no longer receiving features. |
+| `deprecated` | 10 | Still running, but closed to new customers or no longer receiving features. |
 | `legacy` | 3 | Superseded by a newer service; existing deployments keep working. |
-| `active` | 692 | Generally available. |
+| `active` | 691 | Generally available. |
 
 ## Retired
 
@@ -50,6 +50,7 @@ Still running, but closed to new customers or no longer receiving features.
 | AWS | Wickr | Media & End User | Consumer Wickr was shut down; enterprise Wickr is being wound down |
 | Azure | Azure Cache for Redis | Database | Older service being retired; migrate to Azure Managed Redis |
 | Azure | Azure CDN | Networking | Being consolidated into Azure Front Door; start new work there |
+| GCP | Cloud Source Repositories | DevOps & Developer | Closed to new customers June 2024; migrate to GitHub or GitLab |
 | GCP | Container Registry | DevOps & Developer | Frozen in favour of Artifact Registry; migrate existing images |
 
 ## Legacy

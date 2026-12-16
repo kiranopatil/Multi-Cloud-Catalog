@@ -18,7 +18,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from build import build_catalog, build_comparison, CATEGORIES, PROVIDERS  # noqa: E402
+from build import (  # noqa: E402
+    build_catalog,
+    build_comparison,
+    CATEGORIES,
+    PROVIDERS,
+    print_problems,
+)
 
 SITE = ROOT / "site"
 ASSETS = SITE / "assets"
@@ -30,6 +36,9 @@ META = {
     "oci": {"label": "OCI", "name": "Oracle Cloud", "color": "#c74634", "page": "oci.html"},
 }
 ORDER = ["aws", "gcp", "azure", "oci"]
+
+# provider id -> official product catalog URL (kept independent of ORDER)
+DOCS = {m.PROVIDER["id"]: m.PROVIDER["docs"] for m in PROVIDERS}
 
 e = html.escape
 
@@ -53,13 +62,14 @@ def build_stamp() -> str:
     return BUILT.strftime("%d %b %Y, %H:%M UTC")
 
 
-def page(title: str, active: str, body: str, subtitle: str = "") -> str:
-    sub = f'<p class="page-sub">{subtitle}</p>' if subtitle else ""
+def page(title: str, active: str, body: str, description: str = "", subtitle: str = "") -> str:
+    sub = f'<p class="page-sub">{e(subtitle)}</p>' if subtitle else ""
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{e(description)}">
 <title>{e(title)}</title>
 <link rel="stylesheet" href="assets/style.css">
 <script>
@@ -167,7 +177,7 @@ def provider_body(pid: str, records: list) -> str:
     <h1><span class="pdot"></span>{e(meta['name'])}</h1>
     <p class="page-sub">{len(rows)} services across {len(cats)} categories. {stat_html}</p>
   </div>
-  <a class="ext" href="{e(PROVIDERS[ORDER.index(pid)].PROVIDER['docs'])}" target="_blank" rel="noopener">Official catalog ↗</a>
+  <a class="ext" href="{e(DOCS[pid])}" target="_blank" rel="noopener">Official catalog ↗</a>
 </div>
 """
     return head + controls + "".join(sections)
@@ -175,8 +185,14 @@ def provider_body(pid: str, records: list) -> str:
 
 def provider_page(pid: str, records: list) -> str:
     meta = META[pid]
+    rows = [r for r in records if r["provider_id"] == pid]
+    cats = {r["category"] for r in rows}
     title = f"{meta['label']} services — Multi-Cloud Catalog"
-    return page(title, pid, provider_body(pid, records))
+    description = (
+        f"{len(rows)} {meta['label']} services across {len(cats)} categories, "
+        "with lifecycle notes and client-side search."
+    )
+    return page(title, pid, provider_body(pid, records), description=description)
 
 
 def vs_body(comparison: list) -> str:
@@ -249,7 +265,11 @@ def vs_body(comparison: list) -> str:
 
 
 def vs_page(comparison: list) -> str:
-    return page("Compare clouds — Multi-Cloud Catalog", "vs", vs_body(comparison))
+    description = (
+        f"Capability-by-capability comparison of AWS, GCP, Azure and OCI across "
+        f"{len(comparison)} capabilities, including gap workarounds."
+    )
+    return page("Compare clouds — Multi-Cloud Catalog", "vs", vs_body(comparison), description=description)
 
 
 def index_body(records: list, comparison: list) -> str:
@@ -330,7 +350,13 @@ def index_body(records: list, comparison: list) -> str:
 
 
 def index_page(records: list, comparison: list) -> str:
-    return page("Multi-Cloud Catalog", "overview", index_body(records, comparison))
+    description = (
+        f"A categorized catalog of {len(records)} services across AWS, Google Cloud, "
+        f"Azure and Oracle Cloud, with {len(comparison)} capability mappings."
+    )
+    return page(
+        "Multi-Cloud Catalog", "overview", index_body(records, comparison), description=description
+    )
 
 
 CSS = r"""
@@ -648,11 +674,15 @@ JS = r"""
 
 def main():
     ASSETS.mkdir(parents=True, exist_ok=True)
-    records, _ = build_catalog()
-    comparison, _ = build_comparison()
+    records, p1 = build_catalog()
+    comparison, p2 = build_comparison()
+    problems = p1 + p2
 
     (ASSETS / "style.css").write_text(CSS, encoding="utf-8")
     (ASSETS / "app.js").write_text(JS, encoding="utf-8")
+
+    # GitHub Pages needs this when the output is served from a branch or artifact.
+    (SITE / ".nojekyll").write_text("", encoding="utf-8")
 
     (SITE / "index.html").write_text(index_page(records, comparison), encoding="utf-8")
     for pid in ORDER:
@@ -662,7 +692,9 @@ def main():
     for f in sorted(SITE.rglob("*")):
         if f.is_file():
             print(f"{f.relative_to(SITE)!s:<22} {f.stat().st_size/1024:8.1f} KB")
+    print_problems(problems)
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

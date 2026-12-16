@@ -80,14 +80,14 @@ in `build_site.py`. Adding a service to an existing category needs no code chang
 
 | Status | Meaning | Count (Dec 2026) |
 |---|---|---|
-| `active` | Generally available. Includes renamed services — the old name goes in `note`. | 692 |
+| `active` | Generally available. Includes renamed services — the old name goes in `note`. | 691 |
 | `legacy` | Still supported, but a newer service is the default choice. | 3 |
-| `deprecated` | Closed to new customers, or no new features; a replacement exists. | 9 |
+| `deprecated` | Closed to new customers, or no new features; a replacement exists. | 10 |
 | `retired` | Shut down, or past its published end-of-support date. | 18 |
 
 `retired` and `deprecated` rows stay in the catalog on purpose: they are the answer to
 "whatever happened to X?". The generated [`out/LIFECYCLE.md`](../out/LIFECYCLE.md) lists
-all 30 non-active services with their notes.
+all 31 non-active services with their notes.
 
 ## The `also_in` merge rule
 
@@ -134,8 +134,8 @@ Rules:
 - The note travels unchanged into `comparison.json`, `comparison.csv` and
   `COMPARISON.md`, so spreadsheet readers get the workaround too.
 
-There are 54 gap cells today. `out/COMPARISON.md` and the site both count coverage per
-provider (AWS 147/148, GCP 130/148, Azure 143/148, OCI 118/148).
+There are 57 gap cells today. `out/COMPARISON.md` and the site both count coverage per
+provider (AWS 146/148, GCP 129/148, Azure 142/148, OCI 118/148).
 
 ## Provider metadata
 
@@ -164,8 +164,12 @@ adding a fifth provider.
 - a comparison tuple that is not exactly 7 fields,
 - a category not in `CATEGORIES`,
 - a status not in `STATUSES`,
-- duplicate service names within a provider,
-- a "gap" cell that does not start with an em-dash (caught by policy, not code).
+- a description outside 30–85 characters,
+- a duplicate service name within one category,
+- a service listed under a second category whose description, status or note differs
+  from the primary row,
+- a comparison cell that is empty or starts with a hyphen or en dash instead of an
+  em-dash.
 
-Warnings print after the counts and the build still writes output, so you can inspect the
-page before fixing. `validation: clean` means none of the above fired.
+Warnings print after the counts, the build exits non-zero, and the output is still
+written so you can inspect the result. `validation: clean` means none of the above fired.

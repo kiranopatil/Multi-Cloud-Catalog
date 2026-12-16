@@ -62,9 +62,9 @@ and works straight from `file://` or any static host.
 
 | Status | Count |
 |---|---|
-| active | 692 |
+| active | 691 |
 | legacy | 3 |
-| deprecated | 9 |
+| deprecated | 10 |
 | retired | 18 |
 
 ## Notes

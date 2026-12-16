@@ -9,7 +9,7 @@ Python data modules and one comparison table, so no output can drift from anothe
 | | |
 |---|---|
 | Providers | AWS 237 · GCP 168 · Azure 184 · OCI 133 |
-| Catalogued services | 722 (692 active, 3 legacy, 9 deprecated, 18 retired) |
+| Catalogued services | 722 (691 active, 3 legacy, 10 deprecated, 18 retired) |
 | Compared capabilities | 148 across 14 categories |
 | Build dependencies | Python 3.9+ and nothing else |
 | Site runtime | Static HTML/CSS/JS, works from `file://` |
@@ -83,7 +83,9 @@ what people do instead:
 
 A cell starting with an em-dash is treated as a gap everywhere: it is styled and counted
 as missing, the "Only rows with a gap" filter matches it, and the note is carried into
-JSON, CSV and markdown unchanged.
+JSON, CSV and markdown unchanged. A cell that starts with a plain hyphen or en dash is a
+validation error — the build keys on the em-dash and cannot tell an intended gap from a
+service name otherwise.
 
 ## Git repository
 
@@ -126,9 +128,9 @@ python3 build.py                      # validates, then writes out/
 python3 build_site.py && python3 build_single.py
 ```
 
-`build.py` skips malformed rows, prints one warning per problem, and still writes the rest
-so you can inspect the result. Every build stamps the pages with a UTC date, so you can
-tell at a glance whether what you are looking at is current.
+`build.py` skips malformed rows, prints one warning per problem, exits non-zero, and
+still writes the rest so you can inspect the result. Every build stamps the pages with a
+UTC date, so you can tell at a glance whether what you are looking at is current.
 
 One caveat: the timestamp lives in the committed HTML, so a rebuild shows seven modified
 `site/*.html` files with only that line changed. Commit or amend after rebuilding.

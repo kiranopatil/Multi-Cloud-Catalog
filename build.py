@@ -60,12 +60,23 @@ def build_catalog():
                 problems.append(f"{pid}: unknown category {category!r} ({service})")
             if status not in STATUSES:
                 problems.append(f"{pid}: unknown status {status!r} ({service})")
+            if not 30 <= len(desc) <= 85:
+                problems.append(
+                    f"{pid}: description for {service!r} is {len(desc)} characters (want 30-85)"
+                )
 
             key = (pid, service)
             if key in merged:
+                previous = merged[key]
                 # same service listed under another category: keep first as primary
-                if category != merged[key]["category"]:
-                    merged[key]["also_in"].append(category)
+                if category != previous["category"]:
+                    for field, value in (("description", desc), ("status", status), ("note", note)):
+                        if previous[field] != value:
+                            problems.append(
+                                f"{pid}: {service!r} listed again in {category!r} has a "
+                                f"different {field} than its primary row"
+                            )
+                    previous["also_in"].append(category)
                 else:
                     problems.append(f"{pid}: duplicate row for {service!r} in {category!r}")
                 continue
@@ -114,12 +125,13 @@ def build_comparison():
         if category not in CATEGORIES:
             problems.append(f"equiv: unknown category {category!r} ({capability})")
         for prov, cell in (("aws", a), ("gcp", g), ("azure", z), ("oci", o)):
-            if not cell.strip():
+            stripped = cell.strip()
+            if not stripped:
                 problems.append(f"equiv: empty {prov} cell for {capability!r}")
-            elif cell.strip() == "-":
+            elif stripped[0] in "-–":
                 problems.append(
-                    f"equiv: bare '-' in {prov} for {capability!r}; "
-                    "start the cell with an em-dash and add a workaround note"
+                    f"equiv: {prov} cell for {capability!r} starts with {stripped[0]!r}; "
+                    "use an em-dash (—) and add a workaround note"
                 )
         if a.startswith("—") and g.startswith("—") and z.startswith("—") and o.startswith("—"):
             problems.append(f"equiv: all four providers are gaps for {capability!r}")
@@ -337,6 +349,15 @@ def write_lifecycle_md(path, records):
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
+def print_problems(problems):
+    if problems:
+        print("\nVALIDATION WARNINGS:")
+        for p in problems:
+            print("  -", p)
+    else:
+        print("\nvalidation: clean")
+
+
 def main():
     OUT.mkdir(exist_ok=True)
 
@@ -414,13 +435,12 @@ def main():
     for mod in PROVIDERS:
         n = sum(1 for r in records if r["provider_id"] == mod.PROVIDER["id"])
         print(f"  {mod.PROVIDER['short']:<6} {n}")
-    if problems:
-        print("\nVALIDATION WARNINGS:")
-        for p in problems:
-            print("  -", p)
-    else:
-        print("\nvalidation: clean")
+    print_problems(problems)
+
+    # Write the artifacts even when there are problems so they can be inspected,
+    # but fail the run so CI and editors notice.
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

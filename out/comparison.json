@@ -318,7 +318,7 @@
       "category": "Database",
       "capability": "Ledger DB",
       "explanation": "Append-only, cryptographically verifiable journal of changes.",
-      "aws": "QLDB (retired)",
+      "aws": "— QLDB retired July 2025; Aurora or DynamoDB with an audit trail",
       "gcp": "— no ledger service; append-only BigQuery tables plus audit logs",
       "azure": "SQL ledger tables",
       "oci": "Blockchain Platform"
@@ -1229,7 +1229,7 @@
       "explanation": "Ingest, transcode, package, and deliver live or VOD video.",
       "aws": "IVS / MediaLive",
       "gcp": "Live Stream API",
-      "azure": "- (Media retired)",
+      "azure": "— Media Services retired in 2024; partner encoders plus Azure CDN",
       "oci": "Media Streams"
     },
     {
@@ -1327,7 +1327,7 @@
       "capability": "IoT device broker",
       "explanation": "MQTT/HTTPS endpoint devices connect to for messages and shadow state.",
       "aws": "IoT Core",
-      "gcp": "- (retired 2023)",
+      "gcp": "— no broker since IoT Core retired in 2023; Pub/Sub plus MQTT bridge",
       "azure": "IoT Hub",
       "oci": "OCI IoT"
     },

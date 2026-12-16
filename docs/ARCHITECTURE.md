@@ -100,11 +100,13 @@ These are the things that must stay true, and where they are enforced:
 | Comparison tuple has 7 fields | `build_comparison` |
 | Category is known | `build_catalog` / `build_comparison` |
 | Status is one of four | `build_catalog` |
+| Description is 30–85 characters | `build_catalog` |
 | No duplicate service in a category | `build_catalog` |
+| `also_in` copies repeat the same description, status and note | `build_catalog` |
 | No duplicate capability | `build_comparison` |
-| Gap cells are not bare `-` or empty | `build_comparison` |
+| Gap cells start with an em-dash and are not empty | `build_comparison` |
 | Provider counts are unique, not row counts | `also_in` merge |
-| Every page carries the same build stamp | `build_stamp()` shared by both builds |
+| Every page carries a build stamp | `build_stamp()` shared by both builds |
 
 Counts to keep an eye on after a data change: 722 services, 148 capabilities, 870 table
 rows in the single page (722 + 148).

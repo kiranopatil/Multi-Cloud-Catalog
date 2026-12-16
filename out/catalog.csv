@@ -634,7 +634,7 @@
 "gcp","GCP","Google Cloud Platform","Google","DevOps & Developer","","Cloud Code","IDE extensions for Kubernetes, Cloud Run, and Gemini","active",""
 "gcp","GCP","Google Cloud Platform","Google","DevOps & Developer","","Cloud Deploy","Progressive delivery to GKE and Cloud Run with approvals","active",""
 "gcp","GCP","Google Cloud Platform","Google","DevOps & Developer","","Cloud Shell","Browser terminal with SDKs and persistent home storage","active",""
-"gcp","GCP","Google Cloud Platform","Google","DevOps & Developer","","Cloud Source Repositories","Managed Git repositories beside your builds","active",""
+"gcp","GCP","Google Cloud Platform","Google","DevOps & Developer","","Cloud Source Repositories","Managed Git repositories beside your builds","deprecated","Closed to new customers June 2024; migrate to GitHub or GitLab"
 "gcp","GCP","Google Cloud Platform","Google","DevOps & Developer","","Cloud Workstations","Managed, containerised developer environments","active",""
 "gcp","GCP","Google Cloud Platform","Google","DevOps & Developer","","Container Registry","Legacy image registry, superseded by Artifact Registry","deprecated","Frozen in favour of Artifact Registry; migrate existing images"
 "gcp","GCP","Google Cloud Platform","Google","DevOps & Developer","","Skaffold","Inner-loop build and deploy for Kubernetes","active",""

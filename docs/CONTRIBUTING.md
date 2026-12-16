@@ -16,7 +16,7 @@ style rules that keep the tables readable.
 ## Before you start
 
 ```bash
-python3 build.py   # should print: validation: clean
+python3 build.py   # should print: validation: clean   (exit 0)
 ```
 
 If it does not, fix that first — otherwise you cannot tell your mistake from a
@@ -77,8 +77,8 @@ If a provider has nothing first-party, do **not** leave a dash or invent a stret
 
 - Start the cell with an em-dash `—` (U+2014), then a 40–65 character clause: what is
   missing and what teams do instead.
-- A bare `-` or an empty cell now fails validation, because a dash alone tells the reader
-  nothing.
+- A cell that starts with a plain hyphen, an en dash, or is empty fails validation,
+  because a dash alone tells the reader nothing and the renderer keys on the em-dash.
 - The note is styled as a gap in the site and travels into CSV/JSON/markdown unchanged.
 
 ## Mark a retirement

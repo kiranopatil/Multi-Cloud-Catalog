@@ -8407,8 +8407,8 @@
       "also_in": [],
       "service": "Cloud Source Repositories",
       "description": "Managed Git repositories beside your builds",
-      "status": "active",
-      "note": "",
+      "status": "deprecated",
+      "note": "Closed to new customers June 2024; migrate to GitHub or GitLab",
       "docs": "https://cloud.google.com/products"
     },
     {

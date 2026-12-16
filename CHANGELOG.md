@@ -5,6 +5,40 @@ All notable changes to this catalog. Format follows
 [Semantic Versioning](https://semver.org/) applied to the *dataset*: a major bump means
 existing rows changed shape or meaning.
 
+## [2.0.1] — 2026-12-15
+
+A correctness pass over the build and four data cells. No rows were added; turning three
+cells into proper gap notes moves coverage to AWS 146/148, GCP 129/148, Azure 142/148,
+OCI 118/148.
+
+### Fixed
+
+- **Two gap cells used an ASCII hyphen** (`- (retired 2023)`, `- (Media retired)`). The
+  renderer keys on the em-dash, so they displayed as product names, were left out of the
+  gap counts and did not match the "only rows with a gap" filter. Both now read
+  `— <what to use instead>`.
+- **AWS "Ledger DB"** pointed at QLDB, which this catalog marks retired (end of support
+  July 2025). It is now a gap note, consistent with the rule in the README.
+- **`build.py` exits non-zero** when validation reports a problem, while still writing the
+  artifacts so they can be inspected. `build_site.py` and `build_single.py` now print the
+  same warnings and exit non-zero as well, so a CI run cannot deploy a site built from
+  malformed rows.
+- **`build.py` enforces the documented rules**: descriptions must be 30–85 characters, a
+  comparison cell may not start with a plain hyphen or en dash, and an `also_in` copy must
+  repeat its primary row's description, status and note.
+- **`Cloud Source Repositories` is `deprecated`**, not `active`: Google closed it to new
+  customers in June 2024. Active count 691, deprecated 10.
+- **`serve.sh` is executable again**; the repository had recorded it as mode 100644, so
+  the documented `./serve.sh start` failed.
+
+### Changed
+
+- Multi-page HTML now carries a `<meta name="description">`.
+- `build_site.py` recreates `.nojekyll` on a clean build, and provider catalog links are
+  looked up by provider id instead of by position in `ORDER`.
+- Removed the stale `multicloud-site.zip` and the dead `.serve.pid` left behind by a
+  server that is no longer running.
+
 ## [2.0.0] — 2026-12-15
 
 The release where every row gained a sentence. Counts went from 706 to 722 services and
