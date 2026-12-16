@@ -7,6 +7,12 @@
 A categorized catalog of **722 services** across AWS, Google Cloud, Azure and Oracle
 Cloud, plus **148 capability-by-capability mappings** that translate between them.
 
+![Multi-Cloud Catalog overview — providers, categories and lifecycle status at a glance](docs/screenshots/overview.png)
+
+| Four-way capability comparison | Browse a provider |
+|---|---|
+| ![Compare AWS, Google Cloud, Azure and OCI side by side, with gap notes](docs/screenshots/compare.png) | ![AWS services table with search, category chips and status filters](docs/screenshots/provider.png) |
+
 Everything — the website, the JSON, the CSV and the markdown — is generated from four
 Python data modules and one comparison table, so no output can drift from another.
 

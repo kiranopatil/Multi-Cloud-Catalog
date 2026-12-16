@@ -128,6 +128,21 @@ If you are hosting locally with `./serve.sh start`, no restart is needed — the
 reads from disk on every request. Hard-reload the browser (`Ctrl+Shift+R`) if a page
 looks stale.
 
+## Refresh README screenshots
+
+The three images under `docs/screenshots/` are captured from `site/` with headless
+Chromium. Refresh them after a layout or count change:
+
+```bash
+for pair in overview:index provider:aws compare:vs; do
+  name=${pair%%:*}; page=${pair##*:}
+  chromium --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
+    --force-device-scale-factor=1 --window-size=1440,900 \
+    --virtual-time-budget=3000 \
+    --screenshot="docs/screenshots/$name.png" "file://$PWD/site/$page.html"
+done
+```
+
 ## Commit
 
 Keep the generated artifacts in the commit, so a clone renders without a build:

@@ -14,7 +14,8 @@ existing rows changed shape or meaning.
 - Community health files: issue templates (data correction, bug report, suggestion),
   pull request template, [Code of Conduct](CODE_OF_CONDUCT.md) and
   [Security Policy](SECURITY.md). The wiki was disabled in favour of `docs/`.
-- README badges for the Pages deployment, latest release and license.
+- README badges for the Pages deployment, latest release and license, plus screenshots
+  of the overview, comparison and provider pages (`docs/screenshots/`).
 - A 1280x640 social preview image at `.github/social-preview.png`.
 - Git tags and GitHub releases for the versions recorded below.
 
