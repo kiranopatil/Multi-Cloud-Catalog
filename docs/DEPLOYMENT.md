@@ -65,29 +65,30 @@ read-only reference site.
 
 ## Option 3 — GitHub Pages
 
-Two ways, both already prepared.
+The live site is published from the **`gh-pages` branch**, whose root is a snapshot of
+`site/`: <https://kiranopatil.github.io/Multi-Cloud-Catalog/>. It is configured as
+*Settings → Pages → Build and deployment → Source: Deploy from a branch* → `gh-pages` /
+`/`. GitHub only accepts `/` or `/docs` as the folder for a branch source, which is why
+the snapshot branch exists — the committed `site/` directory cannot be selected directly.
 
-**Automatic (recommended).** `.github/workflows/pages.yml` rebuilds from `data/` on every
-push to `main`, then publishes `site/`. Enable once:
-
-**Settings → Pages → Build and deployment → Source: GitHub Actions**
-
-Then push:
+After rebuilding, refresh the branch:
 
 ```bash
-git add -A && git commit -m "docs: ..."
-git push
+python3 build.py && python3 build_site.py && python3 build_single.py
+git add -A && git commit -m "rebuild site" && git push
+git subtree push --prefix site origin gh-pages
 ```
 
-The site appears at `https://<you>.github.io/multicloud-catalog/` after the first run.
-The workflow needs no secrets; `actions/configure-pages`, `upload-pages-artifact` and
-`deploy-pages` use the short-lived `GITHUB_TOKEN`.
+**Automatic rebuilds (optional).** The repository also carries
+[`docs/pages-workflow.yml`](pages-workflow.yml), a ready-to-use GitHub Actions workflow
+that rebuilds from `data/` on every push to `main` and publishes `site/`. To enable it,
+create `.github/workflows/pages.yml` with that content through the GitHub web UI (pushing
+a workflow file with a git client requires the `workflow` OAuth scope), then switch
+*Settings → Pages → Source* to **GitHub Actions**. The workflow needs no secrets;
+`actions/configure-pages`, `upload-pages-artifact` and `deploy-pages` use the
+short-lived `GITHUB_TOKEN`.
 
-**Manual.** Push the repo, then set *Source: Deploy from a branch* → branch `main`,
-folder `/site`. No workflow involved; the committed HTML is served as-is. This is the
-simplest option, and the reason `site/` is committed at all.
-
-Because the site lives under a subpath (`/multicloud-catalog/`), the workflow relies on
+Because the site lives under a subpath (`/Multi-Cloud-Catalog/`), both methods rely on
 the relative links already in the HTML. No `<base>` tag is needed.
 
 ## Option 4 — any other host

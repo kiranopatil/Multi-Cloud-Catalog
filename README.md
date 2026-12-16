@@ -109,16 +109,20 @@ git config user.email "you@example.com"
 git commit --amend --reset-author --no-edit
 ```
 
-### Automatic GitHub Pages deploy
+### GitHub Pages
 
-`.github/workflows/pages.yml` rebuilds everything from `data/` on every push to `main`
-and publishes `site/`. Enable it once:
+The live site is published from the `gh-pages` branch, which holds a snapshot of `site/`:
+**https://kiranopatil.github.io/Multi-Cloud-Catalog/**. Refresh it after a rebuild with:
 
-**Settings → Pages → Build and deployment → Source: GitHub Actions**
+```bash
+git subtree push --prefix site origin gh-pages
+```
 
-The site is served at `https://<you>.github.io/multicloud-catalog/`. Delete the workflow
-if you would rather publish `site/` by hand — see
-[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+An optional Actions workflow, kept at
+[`docs/pages-workflow.yml`](docs/pages-workflow.yml), rebuilds everything from `data/` on
+every push and publishes `site/`; copy it to `.github/workflows/pages.yml` through the
+GitHub web UI to enable it (pushing a workflow file with git requires the `workflow`
+OAuth scope). See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Editing and rebuilding
 

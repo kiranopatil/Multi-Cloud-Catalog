@@ -5,7 +5,7 @@ All notable changes to this catalog. Format follows
 [Semantic Versioning](https://semver.org/) applied to the *dataset*: a major bump means
 existing rows changed shape or meaning.
 
-## [2.0.1] — 2026-12-15
+## [2.0.1] — 2026-12-16
 
 A correctness pass over the build and four data cells. No rows were added; turning three
 cells into proper gap notes moves coverage to AWS 146/148, GCP 129/148, Azure 142/148,
@@ -38,6 +38,14 @@ OCI 118/148.
   looked up by provider id instead of by position in `ORDER`.
 - Removed the stale `multicloud-site.zip` and the dead `.serve.pid` left behind by a
   server that is no longer running.
+- **GitHub Pages** is served from a `gh-pages` branch snapshot of `site/`
+  (<https://kiranopatil.github.io/Multi-Cloud-Catalog/>). GitHub only accepts `/` or
+  `/docs` as the folder for a branch source, so the old "branch `main`, folder `/site`"
+  instructions could never have worked; `docs/DEPLOYMENT.md` now documents the snapshot
+  branch and the `git subtree push` refresh step.
+- The Actions workflow is kept at `docs/pages-workflow.yml` for optional automatic
+  rebuilds. Add it as `.github/workflows/pages.yml` through the GitHub web UI: pushing a
+  workflow file with a git client requires the `workflow` OAuth scope.
 
 ## [2.0.0] — 2026-12-15
 
