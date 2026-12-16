@@ -1,6 +1,6 @@
 # Service lifecycle notes
 
-Generated 16 Dec 2026, 08:12 UTC from `data/*.py` by `build.py` — do not edit by hand.
+Generated 16 Dec 2026, 10:20 UTC from `data/*.py` by `build.py` — do not edit by hand.
 
 Of 722 services in the catalog, 31 are not plain `active`.
 

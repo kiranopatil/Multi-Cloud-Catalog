@@ -18,7 +18,11 @@ from build_site import (  # noqa: E402
     CSS,
     META,
     ORDER,
+    SITE_URL,
+    SOCIAL_ALT,
+    SOCIAL_IMAGE,
     build_stamp,
+    e,
     index_body,
     provider_body,
     vs_body,
@@ -228,6 +232,20 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multi-Cloud Catalog — AWS · GCP · Azure · OCI</title>
 <meta name="description" content="Catalog of AWS, Google Cloud, Azure and Oracle Cloud services with a capability-by-capability comparison.">
+<link rel="canonical" href="{SITE_URL}/standalone/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Multi-Cloud Catalog">
+<meta property="og:title" content="Multi-Cloud Catalog — AWS · GCP · Azure · OCI">
+<meta property="og:description" content="Catalog of AWS, Google Cloud, Azure and Oracle Cloud services with a capability-by-capability comparison.">
+<meta property="og:url" content="{SITE_URL}/standalone/">
+<meta property="og:image" content="{SOCIAL_IMAGE}">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="{e(SOCIAL_ALT)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Multi-Cloud Catalog — AWS · GCP · Azure · OCI">
+<meta name="twitter:description" content="Catalog of AWS, Google Cloud, Azure and Oracle Cloud services with a capability-by-capability comparison.">
+<meta name="twitter:image" content="{SOCIAL_IMAGE}">
 <style>
 {CSS}
 {SINGLE_EXTRA_CSS}

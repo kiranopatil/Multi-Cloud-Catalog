@@ -10,6 +10,7 @@ Outputs to ./site:
 """
 
 import html
+import shutil
 import sys
 from collections import Counter, OrderedDict
 from datetime import datetime, timezone
@@ -36,6 +37,13 @@ META = {
     "oci": {"label": "OCI", "name": "Oracle Cloud", "color": "#c74634", "page": "oci.html"},
 }
 ORDER = ["aws", "gcp", "azure", "oci"]
+
+SITE_URL = "https://kiranopatil.github.io/Multi-Cloud-Catalog"
+SOCIAL_IMAGE = f"{SITE_URL}/assets/social-preview.png"
+PAGE_FILE = {"overview": "", "vs": "vs.html"}
+SOCIAL_ALT = (
+    "Multi-Cloud Catalog — 722 services across AWS, Google Cloud, Azure and Oracle Cloud"
+)
 
 # provider id -> official product catalog URL (kept independent of ORDER)
 DOCS = {m.PROVIDER["id"]: m.PROVIDER["docs"] for m in PROVIDERS}
@@ -64,12 +72,28 @@ def build_stamp() -> str:
 
 def page(title: str, active: str, body: str, description: str = "", subtitle: str = "") -> str:
     sub = f'<p class="page-sub">{e(subtitle)}</p>' if subtitle else ""
+    page_file = PAGE_FILE[active] if active in PAGE_FILE else META.get(active, {}).get("page", "index.html")
+    url = f"{SITE_URL}/{page_file}"
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{e(description)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Multi-Cloud Catalog">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(description)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SOCIAL_IMAGE}">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="{e(SOCIAL_ALT)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(description)}">
+<meta name="twitter:image" content="{SOCIAL_IMAGE}">
 <title>{e(title)}</title>
 <link rel="stylesheet" href="assets/style.css">
 <script>
@@ -680,6 +704,11 @@ def main():
 
     (ASSETS / "style.css").write_text(CSS, encoding="utf-8")
     (ASSETS / "app.js").write_text(JS, encoding="utf-8")
+
+    # Open Graph / Twitter card image, shared by every generated page.
+    social = ROOT / ".github" / "social-preview.png"
+    if social.exists():
+        shutil.copyfile(social, ASSETS / "social-preview.png")
 
     # GitHub Pages needs this when the output is served from a branch or artifact.
     (SITE / ".nojekyll").write_text("", encoding="utf-8")

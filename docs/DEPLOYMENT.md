@@ -91,6 +91,11 @@ short-lived `GITHUB_TOKEN`.
 Because the site lives under a subpath (`/Multi-Cloud-Catalog/`), both methods rely on
 the relative links already in the HTML. No `<base>` tag is needed.
 
+Every generated page carries Open Graph and Twitter card metadata, using
+`site/assets/social-preview.png` (copied from `.github/social-preview.png` at build time)
+for link previews. The **repository** social preview is separate and has no API: upload
+the same image once via **Settings → Social preview → Edit → Upload an image**.
+
 ## Option 4 — any other host
 
 Copy the contents of `site/` to any static host — S3 + CloudFront, Netlify, Cloudflare

@@ -16,7 +16,9 @@ existing rows changed shape or meaning.
   [Security Policy](SECURITY.md). The wiki was disabled in favour of `docs/`.
 - README badges for the Pages deployment, latest release and license, plus screenshots
   of the overview, comparison and provider pages (`docs/screenshots/`).
-- A 1280x640 social preview image at `.github/social-preview.png`.
+- A 1280x640 social preview image at `.github/social-preview.png`, copied to
+  `site/assets/` at build time and used in Open Graph / Twitter card metadata on every
+  generated page.
 - Git tags and GitHub releases for the versions recorded below.
 
 ## [2.0.1] — 2026-12-16
