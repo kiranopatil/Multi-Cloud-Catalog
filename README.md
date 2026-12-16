@@ -1,5 +1,9 @@
 # Multi-Cloud Catalog
 
+[![Pages build](https://img.shields.io/github/deployments/kiranopatil/Multi-Cloud-Catalog/github-pages?label=pages%20build&logo=github)](https://kiranopatil.github.io/Multi-Cloud-Catalog/)
+[![Release](https://img.shields.io/github/v/release/kiranopatil/Multi-Cloud-Catalog?label=release&color=2563eb)](https://github.com/kiranopatil/Multi-Cloud-Catalog/releases)
+[![License](https://img.shields.io/github/license/kiranopatil/Multi-Cloud-Catalog?color=059669)](LICENSE)
+
 A categorized catalog of **722 services** across AWS, Google Cloud, Azure and Oracle
 Cloud, plus **148 capability-by-capability mappings** that translate between them.
 
@@ -53,6 +57,8 @@ light/dark switch all run client-side. No API calls, no fonts, no CDN.
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Local hosting, `file://`, GitHub Pages, other static hosts |
 | [out/LIFECYCLE.md](out/LIFECYCLE.md) | The retirement table (generated) |
 | [CHANGELOG.md](CHANGELOG.md) | What changed and when |
+| [SECURITY.md](SECURITY.md) | Reporting a vulnerability and supported versions |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Contributor Covenant 2.1 |
 
 ## Data lives in five files
 

@@ -5,6 +5,19 @@ All notable changes to this catalog. Format follows
 [Semantic Versioning](https://semver.org/) applied to the *dataset*: a major bump means
 existing rows changed shape or meaning.
 
+## [Unreleased]
+
+### Added
+
+- Repository metadata: description, homepage
+  (<https://kiranopatil.github.io/Multi-Cloud-Catalog/>) and topics for discoverability.
+- Community health files: issue templates (data correction, bug report, suggestion),
+  pull request template, [Code of Conduct](CODE_OF_CONDUCT.md) and
+  [Security Policy](SECURITY.md). The wiki was disabled in favour of `docs/`.
+- README badges for the Pages deployment, latest release and license.
+- A 1280x640 social preview image at `.github/social-preview.png`.
+- Git tags and GitHub releases for the versions recorded below.
+
 ## [2.0.1] — 2026-12-16
 
 A correctness pass over the build and four data cells. No rows were added; turning three

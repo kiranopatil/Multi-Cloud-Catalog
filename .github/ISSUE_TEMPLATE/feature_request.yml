@@ -1,0 +1,51 @@
+name: Suggest a service or capability
+description: Propose a service, comparison row, or category the catalog does not cover.
+title: "suggestion: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The catalog aims for parity: a service is most useful when the equivalent on the
+        other three providers is known, even if the answer is a gap note.
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Provider
+      options:
+        - AWS
+        - Google Cloud
+        - Azure
+        - Oracle Cloud (OCI)
+        - Comparison matrix / shared
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: Exactly as the vendor writes it.
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Category
+      description: One of the 14 categories, or propose a new one.
+      placeholder: e.g. Database
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs
+      description: What job it does that the catalog does not cover yet, and what the other providers use instead if anything.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      placeholder: https://...
+    validations:
+      required: false

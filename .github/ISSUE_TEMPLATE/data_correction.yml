@@ -1,0 +1,61 @@
+name: Wrong or outdated data
+description: A service, description, status, or comparison cell is inaccurate or out of date.
+title: "data: "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the catalog accurate. One row per issue is easiest to
+        review. Please include a source (vendor docs, an announcement, or a changelog
+        page) so the correction can be verified.
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Provider
+      options:
+        - AWS
+        - Google Cloud
+        - Azure
+        - Oracle Cloud (OCI)
+        - Comparison matrix / shared
+    validations:
+      required: true
+  - type: input
+    id: service
+    attributes:
+      label: Service or capability
+      description: The exact name as it appears in the catalog.
+      placeholder: e.g. AWS CloudSource or Managed Airflow
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong?
+      options:
+        - Service description
+        - Status (active, legacy, deprecated, retired)
+        - Status note
+        - Missing service
+        - Comparison cell or gap note
+        - Category placement
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What it says now, and what it should say
+      description: Paste the current row or cell and the corrected wording. Keep descriptions to one sentence of 30-85 characters with no trailing period.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Link to the vendor documentation or announcement that supports the change.
+      placeholder: https://...
+    validations:
+      required: true

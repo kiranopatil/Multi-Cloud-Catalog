@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/kiranopatil/Multi-Cloud-Catalog/tree/main/docs
+    about: Data model, contributing guide, architecture and deployment notes.
+  - name: Live site
+    url: https://kiranopatil.github.io/Multi-Cloud-Catalog/
+    about: Browse the catalog, provider tables and the four-way comparison.
